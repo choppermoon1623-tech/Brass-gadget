@@ -14,7 +14,7 @@
 ## 機能一覧
 | # | ページ | 内容 |
 |---|---|---|
-| ① | breath-guide.html | 呼吸と身体のビジュアルガイド（口の中の断面図は `assets/mouth.js` と `assets/mouth-section.webp`。絵は Codex の画像生成で作成） |
+| ① | breath-guide.html | 呼吸と身体のビジュアルガイド（断面図は `assets/section.js` が絵を変形させる共通部品、`mouth.js` が口、`body.js` が肺と姿勢。絵 `assets/*-section.webp` は Codex の画像生成で作成） |
 | ② | note-names.html | ドイツ音名ガイド |
 | ③ | fingering.html | 楽器ごとの運指表 |
 | ④ | flashcards.html | 音符読みフラッシュカード |

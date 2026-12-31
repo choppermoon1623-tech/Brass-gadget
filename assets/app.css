@@ -274,12 +274,10 @@ footer::before{content:"";display:block;height:33px;margin-bottom:22px;backgroun
 .percNote{margin-bottom:10px;color:var(--text)!important;font-weight:700}
 .fCell svg{max-width:100%;height:auto}
 /* 口の中の空間（断面図） */
-#mouthStage{aspect-ratio:1160/966;min-height:0;height:auto;background:#fcf9f2}
-#mouthStage>img,#mouthStage>canvas,#mouthStage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#mouthStage>canvas[hidden],#mouth3dCanvas,#mouth3dHint,#mouthView[hidden]{display:none!important}
-#mouthStage.is3d>*{display:none!important}
-#mouthStage.is3d>#mouth3dCanvas{display:block!important}
-#mouthStage.is3d>#mouth3dHint{display:block!important;position:absolute;left:12px;bottom:10px;background:#fff;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+#mouthStage,.secStage{aspect-ratio:1160/966;min-height:0;height:auto;background:#fcf9f2}
+#mouthStage>canvas,#mouthStage>svg,.secStage>svg,.secStage canvas,.secFig{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mouthStage canvas[hidden],.secStage canvas[hidden],.secFig[hidden]{display:none!important}
+#mouthStage>img,.secStage img{position:absolute;display:block;max-width:none}
 .mRoom{fill:#bfe9f7;fill-opacity:.17;stroke:#d9f3fb;stroke-width:2.5;stroke-dasharray:9 7;stroke-opacity:.75}
 .mStream{fill:none;stroke:#8fd6f2;stroke-width:20;stroke-opacity:.26;stroke-linecap:round}
 .mArrow{fill:#c4ecfa;stroke:#0d5d7d;stroke-width:2.5;stroke-linejoin:round}
@@ -289,11 +287,11 @@ footer::before{content:"";display:block;height:33px;margin-bottom:22px;backgroun
 .mLeads circle{fill:#17323a;stroke:#fff;stroke-width:3}
 .mLeads .on{stroke:#e8b24c}.mLeads line.on{stroke-width:5}.mLeads circle.on{fill:#e8b24c;stroke:#17323a;r:14px}
 .mLab{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px 2px 3px;font-size:14px;font-weight:700;line-height:1.4;white-space:nowrap}
-.mLab em,.mLab i,#mouthParts i{font-style:normal}
-.mLab i,#mouthParts i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700;line-height:1}
+.mLab em,.mLab i,[id$=Parts] i{font-style:normal}
+.mLab i,[id$=Parts] i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700;line-height:1}
 .mLab.on{background:var(--gold)}
-#mouthParts i{margin-right:6px}#mouthParts .chip{padding-left:8px}#mouthParts .chip.on i{background:#fff;color:var(--teal)}
-#mouthInfo{margin-top:12px;min-height:3.4em;color:var(--text)!important}
+[id$=Parts] i{margin-right:6px}[id$=Parts] .chip{padding-left:8px}[id$=Parts] .chip.on i{background:#fff;color:var(--teal)}
+#mouthInfo,.secInfo{margin-top:12px;min-height:3.4em;color:var(--text)!important}
 .mBadge{position:absolute;left:12px;bottom:12px;background:var(--case);color:#fff;border-radius:10px;padding:6px 12px;font-size:14px;font-weight:700}
 .mBadge b{font-size:20px;color:#f3cd84;margin-left:4px;font-variant-numeric:tabular-nums}
 .mSay{margin:10px 2px 14px;font-weight:900;font-size:16px;color:var(--text);min-height:1.75em}
@@ -304,3 +302,17 @@ footer::before{content:"";display:block;height:33px;margin-bottom:22px;backgroun
 .mOpt .toggle button{white-space:nowrap}.mOpt{justify-content:space-between}
 @media(max-width:780px){.mGrid{display:flex;flex-direction:column;gap:14px}.mGrid>div{display:contents}.mSay{margin:0 2px}.mPartsCard{order:3}.mGrid .hint{order:4;margin:0}.mArrow{stroke-width:3.5}}
 @media(max-width:920px){.mBadge span{display:none}}
+/* 肺・姿勢の断面図 */
+.secStage{aspect-ratio:1304/1086;overflow:hidden}
+.mFlow{transition:opacity .3s}
+.bArrow{fill:#f3cd84;stroke:#4a3304;stroke-width:3;stroke-linejoin:round;transition:opacity .3s}.bArrow.out{fill:#fff}
+.noair .mFlow,.noair .bArrow{display:none}
+.bBar{width:108px;height:10px;border-radius:6px;background:rgba(255,255,255,.22);overflow:hidden;margin:4px 0 3px}.bBar i{display:block;height:100%;background:#8fd6f2;border-radius:6px}
+#lungPhase{margin:0}
+#lungManual.off{opacity:.45}
+#postOver .mStream{stroke:var(--air,#8fd6f2);stroke-opacity:.75}
+#postOver .mArrow{fill:#e4f7ff}#postOver.bad .mArrow{fill:#ffd9a8;stroke:#7a2408}
+.pSpine{fill:none;stroke:#1c7a56;stroke-width:6;stroke-dasharray:2 14;stroke-linecap:round}.pSpine.bad{stroke:#a63f25}
+.mBadge small{font-size:14px;font-weight:700}
+@media(max-width:600px){.mBadge small{display:none}.bBar{width:70px}}
+@media(max-width:600px){#lungStage .mBadge{display:flex;align-items:center;gap:8px;padding:3px 9px}#lungStage .bBar{width:48px;margin:0}}

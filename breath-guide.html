@@ -264,8 +264,6 @@
           <svg id="mouthOver" aria-hidden="true"></svg>
           <div id="mouthLabels" aria-hidden="true"></div>
           <div class="mBadge"><span>断面の</span>広さ <b id="mouthRatio">×1.0</b></div>
-          <canvas id="mouth3dCanvas" style="touch-action:none;cursor:grab"></canvas>
-          <div id="mouth3dHint">ドラッグで回転できるよ</div>
         </div>
         <p class="mSay" id="mouthSay" aria-live="off"></p>
         <p id="mouthStill" hidden>この端末では絵を動かせないので、ふつうの形だけを表示しているよ。</p>
@@ -299,7 +297,6 @@
         </div>
         <div class="card mOpt">
           <label class="mCheck"><input type="checkbox" id="mouthAir" checked> 息の流れを見せる</label>
-          <div class="toggle" id="mouthView" hidden><button class="on" data-v="2d">断面図</button><button data-v="3d">立体模型</button></div>
         </div>
         <p class="hint">広げるのは<b>口先より奥（のどの上）</b>。口先はしめたまま、奥だけ「あくびのはじめ」の形にするイメージで。</p>
       </div>
@@ -308,31 +305,37 @@
 
   <!-- ============ LUNGS ============ -->
   <section class="panel" id="p-lungs" role="tabpanel">
-    <div class="stage-grid">
-      <div class="stage dark-stage" id="lungsStage">
-        <span class="tag">Lungs &amp; Muscles</span>
-        <svg id="lungSvg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid meet"></svg>
-        <canvas id="lungs3dCanvas" style="display:none;position:absolute;inset:0;touch-action:none;cursor:grab"></canvas>
-        <div id="lungs3dPhase" style="display:none;position:absolute;right:12px;top:12px;background:rgba(13,38,48,.86);border:1px solid var(--breath);color:var(--breath);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.5;text-align:right;min-width:150px">
-          <span id="lungs3dPhaseName" style="font-size:17px">吸う</span><br>
-          <span id="lungs3dPhaseDesc" style="opacity:.85;font-weight:600">筋肉が360°ふくらむ</span>
+    <div class="stage-grid mGrid">
+      <div>
+        <div class="stage illus secStage" id="lungStage">
+          <div class="secFig" id="lung-front"><img src="assets/lungs-front-section.webp" alt="胴体を正面から見た図。肺の下に横隔膜がある"><canvas hidden></canvas></div>
+          <div class="secFig" id="lung-side" hidden><img src="assets/lungs-side-section.webp" alt="胴体を横から見た断面図。左がお腹、右が背中"><canvas hidden></canvas></div>
+          <svg id="lungOver" aria-hidden="true"></svg>
+          <div id="lungLabels" aria-hidden="true"></div>
+          <div class="mBadge"><b id="lungPhase">吸う</b><div class="bBar"><i id="lungFill"></i></div></div>
         </div>
-        <div id="lungs3dHint" style="display:none;position:absolute;left:12px;bottom:10px;color:var(--breath);background:rgba(13,38,48,.7);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px">自動回転中 / ドラッグで自由に回せます</div>
+        <p class="mSay" id="lungSay"></p>
+        <p id="lungStill" hidden>この端末では絵を動かせないので、吐いたときの形だけを表示しているよ。</p>
+        <div class="card mPartsCard">
+          <h3><span class="dot"></span>部位をしらべる</h3>
+          <div class="presets" id="lungParts"></div>
+          <p class="secInfo" id="lungInfo" aria-live="polite"></p>
+        </div>
       </div>
       <div class="side">
         <div class="card">
           <h3><span class="dot"></span>肺じゃなく「まわりの筋肉」で動かす</h3>
-          <p>肺そのものに筋肉はないよ。胴体を<b>360°ぐるっと</b>取り巻く筋肉（横隔膜・お腹・背中・脇腹）で広げたり支えたりするイメージ。リングが全周ふくらむのを見てね。</p>
+          <p>肺そのものに筋肉はないよ。胴体を<b>360°ぐるっと</b>取り巻く筋肉（横隔膜・お腹・背中・わき腹）で広げたり、支えたりする。前と横の両方から見てみよう。</p>
+          <div class="toggle" id="lungView" style="margin-top:14px"><button class="on" data-v="front">前から見る</button><button data-v="side">横から見る</button></div>
         </div>
         <div class="card">
-          <div class="toggle" id="lungToggle">
-            <button class="on" data-auto="1">自動で呼吸</button>
-            <button data-auto="0">手で動かす</button>
+          <h3><span class="dot"></span>呼吸を動かす</h3>
+          <div class="toggle" id="lungToggle"><button class="on" data-auto="1">自動で呼吸</button><button data-auto="0">手で動かす</button></div>
+          <div class="ctrl" id="lungManual" style="margin-top:16px">
+            <label for="inh">息を吸う量<span id="vInh">—</span></label>
+            <input type="range" id="inh" min="0" max="10" value="0">
           </div>
-          <div class="ctrl" id="lungManual" style="opacity:.4;pointer-events:none;margin-top:16px">
-            <label>息を吸う量<span id="vInh">—</span></label>
-            <input type="range" id="inh" min="0" max="10" value="3">
-          </div>
+          <label class="mCheck"><input type="checkbox" id="lungAir" checked> 息と筋肉の矢印を見せる</label>
         </div>
         <p class="hint">背中側もふくらむのがポイント。<b>前だけ</b>ふくらませると、すぐ息が足りなくなるよ。</p>
       </div>
@@ -341,33 +344,39 @@
 
   <!-- ============ POSTURE ============ -->
   <section class="panel" id="p-posture" role="tabpanel">
-    <div class="stage-grid">
-      <div class="stage dark-stage" id="postureStage">
-        <span class="tag">Air Path</span>
-        <svg id="postureSvg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid meet"></svg>
-        <canvas id="posture3dCanvas" style="display:none;position:absolute;inset:0;touch-action:none;cursor:grab"></canvas>
-        <div id="posture3dBadge" style="display:none;position:absolute;right:12px;top:12px;background:rgba(13,38,48,.86);border:1px solid var(--breath);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.7;text-align:right">
-          <span id="p3dRib">肋骨が開く</span><br><span id="p3dOrgan">横隔膜が下がりやすい</span>
+    <div class="stage-grid mGrid">
+      <div>
+        <div class="stage illus secStage" id="postStage">
+          <img id="postImg" src="assets/posture-section.webp" alt="楽器を吹く人を横から見た断面図。口からのど、気管、肺までの息の道が見える">
+          <canvas id="postCanvas" hidden></canvas>
+          <svg id="postOver" aria-hidden="true"></svg>
+          <div id="postLabels" aria-hidden="true"></div>
+          <div class="mBadge">息の通り <b id="postGrade">◎</b> <small id="postGradeT">よく通る</small></div>
         </div>
-        <div id="posture3dHint" style="display:none;position:absolute;left:12px;bottom:10px;color:var(--breath);background:rgba(13,38,48,.7);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px">ドラッグで回転できます</div>
+        <p class="mSay" id="postSay"></p>
+        <p id="postStill" hidden>この端末では絵を動かせないので、まっすぐな姿勢だけを表示しているよ。</p>
+        <div class="card mPartsCard">
+          <h3><span class="dot"></span>部位をしらべる</h3>
+          <div class="presets" id="postParts"></div>
+          <p class="secInfo" id="postInfo" aria-live="polite"></p>
+        </div>
       </div>
       <div class="side">
         <div class="card">
           <h3><span class="dot"></span>空気の通り道を、折り曲げない</h3>
-          <p>猫背であごが落ちると、のど〜気管が折れて空気が通りにくくなるよ。スライダーを動かして、<b>通り道がまっすぐ</b>になる姿勢をさがしてみて。</p>
-        </div>
-        <div class="card">
-          <div class="ctrl">
-            <label>姿勢<span id="vPos">—</span></label>
+          <p>猫背で頭が前に出ると、のど〜気管が折れて息が通りにくくなるよ。スライダーを動かして、<b>息の道が太く通る</b>姿勢をさがしてみて。</p>
+          <div class="ctrl" style="margin-top:14px">
+            <label for="pos">姿勢<span id="vPos">—</span></label>
             <input type="range" id="pos" min="0" max="10" value="2">
           </div>
-          <div class="presets" style="margin-top:16px" id="posturePresets">
-            <button class="chip" data-pos="9">猫背・あご引き</button>
-            <button class="chip" data-pos="2">まっすぐ・通る</button>
+          <div class="presets" style="margin-top:14px" id="posturePresets">
+            <button class="chip" data-pos="2">まっすぐ</button>
+            <button class="chip" data-pos="10">猫背</button>
             <button class="chip" data-pos="0">あご上げすぎ</button>
           </div>
+          <label class="mCheck" style="margin-top:10px"><input type="checkbox" id="postAir" checked> 息の流れを見せる</label>
         </div>
-        <p class="hint">頭のてっぺんを<b>糸で軽く吊られる</b>イメージ。あご上げすぎ・下げすぎは<b style="color:var(--warn)">どちらものどに力が入る</b>ので、真ん中が一番ラクに響くよ。</p>
+        <p class="hint">頭のてっぺんを<b>糸で軽くつられる</b>イメージ。あごの上げすぎ・下げすぎは、<b>どちらものどに力が入る</b>ので、まん中がいちばんラクに響くよ。</p>
       </div>
     </div>
   </section>
@@ -522,273 +531,6 @@ function breathLoop(){
   requestAnimationFrame(breathLoop);
 }
 
-/* ============ LUNGS (svg) ============ */
-const ls=document.getElementById('lungSvg');
-ls.innerHTML=`
-  <defs>
-    <linearGradient id="skinL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fce4d4"/><stop offset="1" stop-color="#f2c6ab"/></linearGradient>
-    <linearGradient id="hairL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3897b"/><stop offset="1" stop-color="#77604f"/></linearGradient>
-    <linearGradient id="lungGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(111,214,230,.4)"/><stop offset="100%" stop-color="rgba(111,214,230,.18)"/></linearGradient>
-  </defs>
-  <text x="210" y="20" text-anchor="middle" fill="var(--text)" font-size="14" font-family="var(--jp)" font-weight="700">肺と、まわりの呼吸筋</text>
-
-  <!-- 体（胴は息に合わせてふくらむ） -->
-  <path id="torsoL" fill="url(#skinL)" stroke="#e0b299" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M197 82 L197 116 C197 125 223 125 223 116 L223 82 Z" fill="url(#skinL)" stroke="#e0b299" stroke-width="1.5"/>
-  <circle cx="210" cy="62" r="31" fill="url(#skinL)" stroke="#e0b299" stroke-width="2"/>
-  <path d="M178 58 C180 34 194 24 210 24 C226 24 240 34 242 58 C236 44 224 38 210 38 C196 38 184 44 178 58 Z" fill="url(#hairL)"/>
-  <path d="M195 64 Q200 68 205 64" fill="none" stroke="#8a6a55" stroke-width="2" stroke-linecap="round"/>
-  <path d="M215 64 Q220 68 225 64" fill="none" stroke="#8a6a55" stroke-width="2" stroke-linecap="round"/>
-  <path d="M204 78 Q210 81.5 216 78" stroke="#cf8b7f" stroke-width="2" fill="none" stroke-linecap="round"/>
-
-  <!-- ろっ骨（うっすら） -->
-  <g id="ribs" fill="none" stroke="#c9987d" stroke-width="1.6" opacity=".4"></g>
-
-  <!-- 肺 -->
-  <path id="lungL" fill="url(#lungGrad)" stroke="var(--breath)" stroke-width="2.5" stroke-linejoin="round"/>
-  <path id="lungR" fill="url(#lungGrad)" stroke="var(--breath)" stroke-width="2.5" stroke-linejoin="round"/>
-
-  <!-- 気管・気管支 -->
-  <path d="M210 112 L210 156 M210 156 L191 176 M210 156 L229 176" stroke="#b9cfda" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-
-  <!-- 横隔膜 -->
-  <path id="diaph" stroke="var(--coral)" stroke-width="5" fill="none" stroke-linecap="round"/>
-
-  <!-- 360°リング（呼吸筋）＋広がる向き -->
-  <ellipse id="ring" cx="210" cy="250" rx="116" ry="140" fill="rgba(230,169,63,.05)" stroke="var(--brass)" stroke-width="2.5" stroke-dasharray="4 7" stroke-opacity=".8"/>
-  <path id="arrL" stroke="var(--brass)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path id="arrR" stroke="var(--brass)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- ラベル -->
-  <g font-family="var(--jp)" font-size="12.5">
-    <text x="352" y="200" fill="var(--breath)">肺</text>
-    <line x1="348" y1="204" x2="300" y2="220" stroke="var(--breath)" stroke-width="1" opacity=".5"/>
-    <text x="58" y="128" fill="var(--brass)">呼吸筋</text>
-    <text x="58" y="144" fill="var(--brass)" font-size="11">360°・背中側も</text>
-    <line x1="84" y1="150" x2="118" y2="170" stroke="var(--brass)" stroke-width="1" opacity=".45"/>
-    <text x="210" y="382" text-anchor="middle" fill="var(--coral)" stroke="rgba(13,38,48,.8)" stroke-width="4" paint-order="stroke">横隔膜（下がると吸える）</text>
-  </g>
-  <text id="lungStatus" x="210" y="410" text-anchor="middle" font-family="var(--jp)" font-size="13.5" font-weight="700" stroke="rgba(13,38,48,.8)" stroke-width="4" paint-order="stroke"></text>
-`;
-const inhEl=document.getElementById('inh');
-let autoBreath=true, lt=0;
-function setLungs(amount){ // amount 0..1
-  const a=amount, f=n=>n.toFixed(1);
-  const wC=a*8, wB=a*13;
-  ls.querySelector('#torsoL').setAttribute('d',
-    `M188 96 L188 112 C154 118 122 140 111 172 C${f(99-wC)} 208 ${f(94-wB)} 258 ${f(101-wB)} 308 C${f(105-wB)} 350 116 390 127 416 L293 416 C304 390 ${f(315+wB)} 350 ${f(319+wB)} 308 C${f(326+wB)} 258 ${f(321+wC)} 208 309 172 C298 140 266 118 232 112 L232 96 Z`);
-  const L=ls.querySelector('#lungL'),R=ls.querySelector('#lungR');
-  L.setAttribute('d',
-    `M197 ${f(160-a*4)} C${f(168-a*5)} ${f(166-a*4)} ${f(150-a*9)} 194 ${f(144-a*11)} 228`
-    +` C${f(140-a*12)} ${f(262+a*4)} ${f(147-a*9)} ${f(290+a*8)} ${f(163-a*5)} ${f(303+a*9)}`
-    +` C${f(177-a*2)} ${f(311+a*9)} 196 ${f(305+a*9)} 201 ${f(290+a*7)}`
-    +` C204 250 202 200 197 ${f(160-a*4)} Z`);
-  R.setAttribute('d',
-    `M223 ${f(160-a*4)} C${f(252+a*5)} ${f(166-a*4)} ${f(270+a*9)} 194 ${f(276+a*11)} 228`
-    +` C${f(280+a*12)} ${f(262+a*4)} ${f(273+a*9)} ${f(290+a*8)} ${f(257+a*5)} ${f(303+a*9)}`
-    +` C${f(243+a*2)} ${f(311+a*9)} 224 ${f(305+a*9)} 219 ${f(290+a*7)}`
-    +` C216 250 218 200 223 ${f(160-a*4)} Z`);
-  ls.querySelector('#ribs').innerHTML=[195,225,255,285].map((y,i)=>{
-    const half=[62,72,76,68][i]+a*10, yy=y+a*[0,2,4,6][i];
-    return `<path d="M${f(210-half)} ${f(yy)} Q210 ${f(yy+16)} ${f(210+half)} ${f(yy)}"></path>`;
-  }).join('');
-  ls.querySelector('#diaph').setAttribute('d',
-    `M${f(140-wB*0.7)} ${f(302+a*18)} Q210 ${f(336+a*18)} ${f(280+wB*0.7)} ${f(302+a*18)}`);
-  const ring=ls.querySelector('#ring');
-  ring.setAttribute('rx',116+a*16);ring.setAttribute('ry',140+a*10);
-  ring.setAttribute('stroke-opacity',0.5+a*0.5);ring.setAttribute('stroke-width',2.5+a*1.6);
-  const ax=94-wB, bx=326+wB;
-  const aL=ls.querySelector('#arrL'), aR=ls.querySelector('#arrR');
-  aL.setAttribute('d',`M${f(ax-4)} 250 L${f(ax-20)} 250 M${f(ax-14)} 244 L${f(ax-20)} 250 L${f(ax-14)} 256`);
-  aR.setAttribute('d',`M${f(bx+4)} 250 L${f(bx+20)} 250 M${f(bx+14)} 244 L${f(bx+20)} 250 L${f(bx+14)} 256`);
-  aL.setAttribute('opacity',(0.2+a*0.8).toFixed(2));aR.setAttribute('opacity',(0.2+a*0.8).toFixed(2));
-  const st=ls.querySelector('#lungStatus');
-  if(st){
-    if(a>0.55){st.textContent='吸う：肺がふくらみ、筋肉が360°広がる';st.setAttribute('fill','var(--breath)');}
-    else if(a<0.4){st.textContent='吐く：筋肉でゆっくり支えながら';st.setAttribute('fill','var(--coral)');}
-    else{st.textContent='';}
-  }
-}
-document.querySelectorAll('#lungToggle button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('#lungToggle button').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');autoBreath=b.dataset.auto==='1';
-  const man=document.getElementById('lungManual');
-  man.style.opacity=autoBreath?'.4':'1';man.style.pointerEvents=autoBreath?'none':'auto';
-}));
-inhEl.addEventListener('input',()=>{if(!autoBreath){setLungs(inhEl.value/10);document.getElementById('vInh').textContent=inhEl.value<=3?'浅い':inhEl.value<=7?'ふつう':'深い';}});
-function lungLoop(){
-  if(mode==='lungs'){
-    if(autoBreath){
-      lt++; const cyc=(Math.sin(lt/55)*0.5+0.5); setLungs(cyc);
-    }
-  }
-  requestAnimationFrame(lungLoop);
-}
-setLungs(0.3);
-
-/* ============ POSTURE (svg) ============ */
-const ps=document.getElementById('postureSvg');
-const posEl=document.getElementById('pos');
-function buildPosture(){ps.innerHTML=`
-  <defs>
-    <linearGradient id="skinP" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fce4d4"/><stop offset="1" stop-color="#f2c6ab"/>
-    </linearGradient>
-    <linearGradient id="hairP" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a3897b"/><stop offset="1" stop-color="#77604f"/>
-    </linearGradient>
-    <linearGradient id="shirtP" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#39616e"/><stop offset="1" stop-color="#2a4a55"/>
-    </linearGradient>
-    <linearGradient id="lungP" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="rgba(111,214,230,.3)"/><stop offset="1" stop-color="rgba(111,214,230,.12)"/>
-    </linearGradient>
-  </defs>
-  <line x1="70" y1="412" x2="350" y2="412" stroke="var(--line)" stroke-width="2"/>
-  <text x="210" y="26" text-anchor="middle" fill="var(--text)" font-size="14" font-family="var(--jp)" font-weight="700">空気の通り道（横から）</text>
-  <!-- ミニゲージ：通り＆ラクさ（真ん中がベスト） -->
-  <g font-family="var(--jp)" font-size="11">
-    <text x="34" y="60" fill="var(--muted)">空気の通り</text>
-    <rect x="104" y="52" width="92" height="9" rx="4.5" fill="rgba(255,255,255,.1)"/>
-    <rect id="gAir" x="104" y="52" width="0" height="9" rx="4.5"/>
-    <text x="34" y="80" fill="var(--muted)">のどのラクさ</text>
-    <rect x="104" y="72" width="92" height="9" rx="4.5" fill="rgba(255,255,255,.1)"/>
-    <rect id="gEase" x="104" y="72" width="0" height="9" rx="4.5"/>
-  </g>
-
-  <!-- 糸で吊られるイメージ（ニュートラル付近で見える） -->
-  <g id="thread"><line id="threadLn" stroke="var(--good)" stroke-width="1.6" stroke-dasharray="2 5"/><circle id="threadDot" r="3" fill="var(--good)"/></g>
-
-  <!-- 胴 -->
-  <path id="torso" fill="url(#shirtP)" stroke="#1f3d47" stroke-width="2" stroke-linejoin="round"/>
-  <!-- 背骨のライン -->
-  <path id="spine" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7" opacity=".85"/>
-  <!-- 首 -->
-  <line id="neck" stroke="#f6d0b4" stroke-width="25" stroke-linecap="round"/>
-  <!-- 襟 -->
-  <path id="collar" fill="none" stroke="#1f3d47" stroke-width="3" stroke-linecap="round"/>
-  <!-- 肺 -->
-  <ellipse id="lung" rx="32" ry="42" fill="url(#lungP)" stroke="var(--breath)" stroke-width="2" stroke-opacity=".5"/>
-
-  <!-- 頭（中身は固定・グループごと回転移動） -->
-  <g id="head">
-    <path d="M-1 -29 C13 -29 24 -19 25.5 -6 C26 -2 25.5 0 26.5 2 C29.5 5.5 33.5 10 35 13 C36 15.5 32.5 16.5 29.5 16.8 C28 17.5 28.3 19 29.2 20 C31.8 22 31.5 25.5 28.5 26.5 C27.8 27.3 28 28 28.8 28.7 C30.8 30.7 29.8 33.8 26.5 34.8 C24 35.6 23 37 23.8 39 C24.8 42 22.5 45.5 18.5 46.5 C12 48.2 4 46.5 -1.5 42.5 C-8 38 -14 32 -17.5 24 C-21.5 15 -22.5 4 -20.5 -7 C-18 -20 -10 -29 -1 -29 Z" fill="url(#skinP)" stroke="#e0b299" stroke-width="1.6"/>
-    <path d="M25 -8 C24 -20 14 -30 0 -30.5 C-13 -31 -23 -21 -24.5 -6 C-25.5 6 -22 17 -15 23.5 C-12.5 25.5 -9.5 24 -10 21 C-12.5 13 -12.5 6 -10 0.5 C-3.5 4.5 7.5 3 13.5 -3.5 C17.5 -7.5 22 -9 25 -8 Z" fill="url(#hairP)"/>
-    <path d="M-8 8 C-12.5 5 -16.5 7.5 -15.5 13 C-14.5 19 -9.5 23.5 -5.5 21.5 C-2.8 20 -3.2 15.5 -5.5 13.5 C-7 12 -6.5 9.5 -8 8 Z" fill="url(#skinP)" stroke="#dcab92" stroke-width="1.2"/>
-  </g>
-
-  <!-- 空気の通り道 -->
-  <path id="tubeOut" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path id="tubeIn" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle id="p1" r="4.5" fill="#fff"/><circle id="p2" r="4.5" fill="#fff"/>
-  <circle id="p3" r="4.5" fill="#fff"/><circle id="p4" r="4.5" fill="#fff"/>
-
-  <!-- ラベル -->
-  <g font-family="var(--jp)" font-size="12.5" fill="var(--text)">
-    <text id="lbNose" text-anchor="start">鼻・口</text>
-    <text x="96" y="206" text-anchor="end">のど</text>
-    <text x="96" y="252" text-anchor="end">気管</text>
-    <text x="96" y="300" text-anchor="end">肺</text>
-  </g>
-  <g stroke="var(--muted)" stroke-width="1" opacity=".5">
-    <line id="lnNose"/><line id="lnThroat" x1="100" y1="202"/><line id="lnTrach" x1="100" y1="248"/><line id="lnLung" x1="100" y1="296"/>
-  </g>
-
-  <text id="ptxt" x="210" y="404" text-anchor="middle" font-size="14" font-family="var(--jp)" font-weight="700"></text>
-`;}
-buildPosture();
-function setPosture(v){ // v:0(あご上げ)..2(理想)..10(猫背あご引き)
-  const hipX=215,hipY=400, lean=(v-2)/10;
-  const sx=210+lean*26, sy=224;
-  const tilt=(v-2)*5.2;                       // 頭の傾き（＋であご引き）
-  const tr=tilt*Math.PI/180, c=Math.cos(tr), s=Math.sin(tr);
-  const hx=sx+16+lean*48, hy=sy-52+(v>3?(v-3)*4.4:0);
-  // 胴（肩を丸くつなぐ）
-  ps.querySelector('#torso').setAttribute('d',
-    `M${sx-31} ${sy+2} C${sx-44+lean*32} ${sy+76} ${hipX-34} ${hipY-70} ${hipX-22} ${hipY} L${hipX+24} ${hipY} C${hipX+32} ${hipY-90} ${sx+44} ${sy+60} ${sx+33} ${sy+2} C${sx+29} ${sy-13} ${sx-25} ${sy-13} ${sx-31} ${sy+2} Z`);
-  // 背骨ライン（頭が背骨の上に乗っているか）
-  const baseX=hx-32*s, baseY=hy+32*c;
-  const strain=Math.min(1,Math.abs(v-2)/5.5);
-  const ease=1-strain;
-  const spn=ps.querySelector('#spine');
-  spn.setAttribute('d',`M${hipX+4} ${hipY-8} C${hipX+10} ${hipY-80} ${sx+16+lean*18} ${sy+64} ${sx+9} ${sy-4} L${baseX.toFixed(1)} ${baseY.toFixed(1)}`);
-  spn.setAttribute('stroke', ease>0.7?'var(--good)':ease>0.4?'var(--brass)':'var(--warn)');
-  // 首（肩→頭の下）
-  const neck=ps.querySelector('#neck');
-  neck.setAttribute('x1',sx+4);neck.setAttribute('y1',sy-2);
-  neck.setAttribute('x2',(hx-26*s).toFixed(1));neck.setAttribute('y2',(hy+26*c).toFixed(1));
-  // 襟
-  ps.querySelector('#collar').setAttribute('d',`M${sx-26} ${sy} Q${sx+3} ${sy+14} ${sx+30} ${sy}`);
-  // 頭
-  ps.querySelector('#head').setAttribute('transform',`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(0.95)`);
-  // 糸で吊られるイメージ
-  const thx=hx+29.5*s, thy=hy-29.5*c;
-  const tl=ps.querySelector('#threadLn'), td=ps.querySelector('#threadDot');
-  tl.setAttribute('x1',thx.toFixed(1));tl.setAttribute('y1',(thy-40).toFixed(1));tl.setAttribute('x2',thx.toFixed(1));tl.setAttribute('y2',(thy-4).toFixed(1));
-  td.setAttribute('cx',thx.toFixed(1));td.setAttribute('cy',(thy-44).toFixed(1));
-  ps.querySelector('#thread').setAttribute('opacity',Math.max(0,1-Math.abs(v-2)/2).toFixed(2));
-  // 肺
-  const lung=ps.querySelector('#lung');
-  lung.setAttribute('cx',sx+6);lung.setAttribute('cy',sy+58);
-  // 通り道の通過点
-  const nose ={x:hx+29*c-16*s, y:hy+29*s+16*c};   // 鼻先（回転追従）
-  const throat={x:sx+8, y:sy-14};
-  const trMid={x:sx+5, y:sy+18};
-  const lungE={x:sx+6, y:sy+46};
-  // 折れ具合：のどでの曲がり
-  const bend=v>3?(v-3)*5:0;
-  const d=`M${nose.x.toFixed(1)} ${nose.y.toFixed(1)} Q${throat.x+10+bend} ${throat.y-8} ${throat.x} ${throat.y} L${trMid.x} ${trMid.y} L${lungE.x} ${lungE.y}`;
-  // 評価：気道の通り（猫背で折れる）／ のどの力み（上げ・下げ両方で増える）
-  const airway=1-Math.min(1,Math.max(0,v-2)/7);
-  const col=airway>0.6?'var(--good)':airway>0.32?'var(--breath)':'var(--warn)';
-  const o=ps.querySelector('#tubeOut'), inn=ps.querySelector('#tubeIn');
-  o.setAttribute('d',d);o.setAttribute('stroke','rgba(255,255,255,.16)');o.setAttribute('stroke-width',16);
-  inn.setAttribute('d',d);inn.setAttribute('stroke',col);inn.setAttribute('stroke-width',(4.5+airway*7).toFixed(1));inn.setAttribute('opacity',(0.55+airway*0.45).toFixed(2));
-  // ゲージ更新
-  const gcol=x=>x>0.7?'var(--good)':x>0.4?'var(--breath)':'var(--warn)';
-  const gA=ps.querySelector('#gAir');gA.setAttribute('width',92*airway);gA.setAttribute('fill',gcol(airway));
-  const gE=ps.querySelector('#gEase');gE.setAttribute('width',92*ease);gE.setAttribute('fill',gcol(ease));
-  // ラベル＆リーダー線
-  ps.querySelector('#lbNose').setAttribute('x',nose.x+14);ps.querySelector('#lbNose').setAttribute('y',nose.y-8);
-  ps.querySelector('#lnNose').setAttribute('x1',nose.x+12);ps.querySelector('#lnNose').setAttribute('y1',nose.y-10);
-  ps.querySelector('#lnNose').setAttribute('x2',nose.x+2);ps.querySelector('#lnNose').setAttribute('y2',nose.y-2);
-  ps.querySelector('#lnThroat').setAttribute('x2',throat.x-6);ps.querySelector('#lnThroat').setAttribute('y2',throat.y);
-  ps.querySelector('#lnTrach').setAttribute('x2',trMid.x-6);ps.querySelector('#lnTrach').setAttribute('y2',trMid.y);
-  ps.querySelector('#lnLung').setAttribute('x2',sx-6);ps.querySelector('#lnLung').setAttribute('y2',sy+58);
-  // 粒・状態
-  window._postPts=[nose,throat,trMid,lungE];window._q=airway;
-  document.getElementById('vPos').textContent = v<=1?'あご上げすぎ':v<=3?'ニュートラル':v<=5?'やや前かがみ':'猫背';
-  const txt=ps.querySelector('#ptxt');
-  if(v>=1&&v<=3){txt.textContent='バッチリ！頭が背骨の上にスッと乗ってる';txt.setAttribute('fill','var(--good)');}
-  else if(v<1){txt.textContent='あご上げすぎ：空気は通るけど、のどが緊張ぎみ';txt.setAttribute('fill','var(--warn)');}
-  else if(v<=5){txt.textContent='やや前かがみ。少し通りにくいよ';txt.setAttribute('fill','var(--breath)');}
-  else{txt.textContent='猫背：のどで通り道が折れてるよ';txt.setAttribute('fill','var(--warn)');}
-}
-posEl.addEventListener('input',()=>setPosture(+posEl.value));
-document.querySelectorAll('#posturePresets .chip').forEach(c=>c.addEventListener('click',()=>{
-  document.querySelectorAll('#posturePresets .chip').forEach(x=>x.classList.remove('on'));
-  c.classList.add('on');posEl.value=c.dataset.pos;fill(posEl);setPosture(+posEl.value);
-}));
-let pt2=0;
-function postureLoop(){
-  if(mode==='posture'&&window._postPts&&!reduce){
-    const q=window._q||0.5;
-    pt2=(pt2+0.004+q*0.012)%1;                 // 通りやすいほど速く流れる
-    const pts=window._postPts;
-    for(let i=0;i<4;i++){
-      const t=(pt2+i/4)%1, seg=Math.min(2,Math.floor(t*3)), u=(t*3)-seg;
-      const a=pts[seg], b=pts[seg+1];
-      const x=a.x+(b.x-a.x)*u, y=a.y+(b.y-a.y)*u;
-      const cc=ps.querySelector('#p'+(i+1));
-      cc.setAttribute('cx',x);cc.setAttribute('cy',y);
-      cc.setAttribute('opacity',(Math.sin(t*Math.PI)*(0.4+q*0.6)).toFixed(2));
-      cc.setAttribute('fill', q>0.32?'#fff':'var(--warn)');
-    }
-  }
-  requestAnimationFrame(postureLoop);
-}
-setPosture(2);
-
 /* ============ PACE (breathing pacer) ============ */
 const pcs=document.getElementById('paceSvg');
 pcs.innerHTML=`
@@ -869,399 +611,11 @@ function paceFrame(ts){
 
 /* ---------- boot ---------- */
 sizeBreath();
-breathLoop();lungLoop();postureLoop();paceFrame();
+breathLoop();paceFrame();
 </script>
 
+<script src="assets/section.js"></script>
 <script src="assets/mouth.js"></script>
-
-<!-- ============ 口の中の空間 3D (Blender製GLB / 読み込めない環境では断面図だけ) ============ -->
-<script type="importmap">
-{"imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-}}
-</script>
-<script type="module">
-try{
-  const THREE = await import('three');
-  const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js');
-  const {OrbitControls} = await import('three/addons/controls/OrbitControls.js');
-
-  const stage = document.getElementById('mouthStage');
-  const canvas = document.getElementById('mouth3dCanvas');
-  const gltf = await new GLTFLoader().loadAsync('assets/mouth3d.glb');
-
-  // --- シーン ---
-  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 200);
-  camera.position.set(9, 1.5, 26);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x99a8b8, 1.6));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-  sun.position.set(6, 10, 18);
-  scene.add(sun, gltf.scene);
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(1.5, -1, 0);
-  controls.enableDamping = true;
-  controls.enablePan = false;
-  controls.minDistance = 8; controls.maxDistance = 45;
-  controls.rotateSpeed = 0.7;
-  // 反対側は顔の造形があるので左右は一周OK。上下のみ制限
-  controls.minPolarAngle = Math.PI/2 - 0.55; controls.maxPolarAngle = Math.PI/2 + 0.55;
-
-  // --- シェイプキー(モーフ) --- 舌・部屋・それぞれの輪郭線をまとめて変形
-  const morphMeshes = [];
-  gltf.scene.traverse(o => {
-    if (o.morphTargetDictionary && 'Narrow_I' in o.morphTargetDictionary) morphMeshes.push(o);
-  });
-  const cavity = gltf.scene.getObjectByName('Cavity');
-  const cavMat = cavity.material;
-  cavMat.transparent = true; cavMat.depthWrite = false;
-
-  // 目標値へなめらかに追従(プリセット切替もふわっと動く)
-  let tgtNi = 0, tgtYw = 0, curNi = -1, curYw = -1;
-  function setOpen(v){
-    tgtNi = v<4 ? (4-v)/4 : 0;           // イ(せまい)
-    tgtYw = v>4 ? (v-4)/6 : 0;           // あくび(広い)
-  }
-  function applyMorph(){
-    const k = reduce3 ? 1 : 0.09;         // 追従の速さ(モーション減対応)
-    curNi = curNi<0 ? tgtNi : curNi + (tgtNi-curNi)*k;
-    curYw = curYw<0 ? tgtYw : curYw + (tgtYw-curYw)*k;
-    for(const m of morphMeshes){
-      m.morphTargetInfluences[m.morphTargetDictionary['Narrow_I']] = curNi;
-      m.morphTargetInfluences[m.morphTargetDictionary['Yawn']] = curYw;
-    }
-  }
-  const openEl3 = document.getElementById('open');
-  openEl3.addEventListener('input', ()=>setOpen(+openEl3.value));
-  document.querySelectorAll('#mouthPresets .chip').forEach(c=>
-    c.addEventListener('click', ()=>setOpen(+openEl3.value)));
-  setOpen(+openEl3.value);
-
-  // --- リサイズ ---
-  function resize(){
-    const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.zoom = Math.min(1, (w/h)/1.3)*.94;   // せまい画面では顔全体が入るまで引く
-    camera.aspect = w/h; camera.updateProjectionMatrix();
-  }
-  new ResizeObserver(resize).observe(stage);
-
-  // --- ループ(タブ表示中のみ描画・部屋がふわっと光る) ---
-  const reduce3 = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let t = 0;
-  (function loop(){
-    requestAnimationFrame(loop);
-    if(!stage.classList.contains('is3d')||!document.getElementById('p-mouth').classList.contains('active')) return;
-    t += 0.016;
-    if(!reduce3) cavMat.emissiveIntensity = 0.3 + 0.22*(1+Math.sin(t*2.2))/2;
-    applyMorph();
-    controls.update();
-    renderer.render(scene, camera);
-  })();
-
-  // --- 成功: 「立体模型」の切りかえを出す ---
-  resize();
-  document.getElementById('mouthView').hidden = false;
-}catch(err){
-  console.info('3D表示は利用できないためSVG表示を継続します:', err);
-}
-</script>
-
-<!-- ============ 肺と呼吸筋 3D (Blender製GLB / 読み込めない環境ではSVGのまま) ============ -->
-<script type="module">
-try{
-  const THREE = await import('three');
-  const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js');
-  const {OrbitControls} = await import('three/addons/controls/OrbitControls.js');
-
-  const stage = document.getElementById('lungsStage');
-  const canvas = document.getElementById('lungs3dCanvas');
-  const gltf = await new GLTFLoader().loadAsync('assets/lungs3d.glb');
-
-  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 300);
-  camera.position.set(15, 9, 30);
-  scene.add(new THREE.HemisphereLight(0xdff2ff, 0x2a3a55, 1.4));
-  const key = new THREE.DirectionalLight(0xffffff, 1.7);
-  key.position.set(8, 14, 18);
-  scene.add(key, gltf.scene);
-
-  // 半透明の胴体は最後に描画して内臓を見せる
-  const morphs = [];
-  let ringMat = null, torso = null;
-  gltf.scene.traverse(o=>{
-    if(o.isMesh){
-      if(o.name.startsWith('Torso')||o.name.startsWith('Arm')){
-        o.material.transparent = true; o.material.depthWrite = false;
-        o.renderOrder = 2; torso = o;
-      }
-      if(o.name.startsWith('MuscleRing')){
-        o.material.transparent = true; ringMat = o.material; o.renderOrder = 1;
-      }
-      // 胴体越しでも臓器が見えるよう軽く自己発光
-      if(o.name.startsWith('Lung')){
-        o.material.emissive = o.material.color.clone(); o.material.emissiveIntensity = 0.22;
-      }
-      if(o.name.startsWith('Trachea')||o.name.startsWith('Bronchus')){
-        o.material.emissive = o.material.color.clone(); o.material.emissiveIntensity = 0.15;
-      }
-      if(o.morphTargetDictionary && 'Inhale' in o.morphTargetDictionary) morphs.push(o);
-    }
-  });
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 2, 0);
-  controls.enableDamping = true; controls.enablePan = false;
-  controls.minDistance = 14; controls.maxDistance = 60;
-  const reduceL = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  controls.autoRotate = !reduceL; controls.autoRotateSpeed = 1.1;
-
-  // ---- 呼吸サイクル ----
-  const phaseName = document.getElementById('lungs3dPhaseName');
-  const phaseDesc = document.getElementById('lungs3dPhaseDesc');
-  let autoMode = document.querySelector('#lungToggle .on').dataset.auto === '1', t = 0, cur = 0, manualTgt = (+document.getElementById('inh').value)/10;
-  const CYC = [['吸う', 2.6, '筋肉が360°ふくらむ・横隔膜が下がる'],
-               ['ため', 0.35, ''],
-               ['吐く', 3.6, 'お腹で支えながら、ゆっくり戻す'],
-               ['ため', 0.45, '']];
-  const TOTAL = CYC.reduce((s,c)=>s+c[1], 0);
-  const ease = x => x<0.5 ? 2*x*x : 1-((-2*x+2)**2)/2;
-
-  function breathValue(tt){
-    let u = tt % TOTAL, acc = 0;
-    for(let i=0;i<CYC.length;i++){
-      const [nm,dur,desc] = CYC[i];
-      if(u < acc+dur){
-        const f = (u-acc)/dur;
-        if(i===0) return [ease(f), nm, desc];
-        if(i===1) return [1, '吸う→吐く', 'いっぱいまで広がった'];
-        if(i===2) return [1-ease(f), nm, desc];
-        return [0, '吐く→吸う', 'ゆるんだ状態'];
-      }
-      acc += dur;
-    }
-    return [0,'',''];
-  }
-
-  document.querySelectorAll('#lungToggle button').forEach(b=>
-    b.addEventListener('click', ()=>{ autoMode = b.dataset.auto === '1'; }));
-  const inhEl = document.getElementById('inh');
-  inhEl.addEventListener('input', ()=>{ manualTgt = (+inhEl.value)/10; });
-
-  function resize(){
-    const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w/h; camera.updateProjectionMatrix();
-  }
-  new ResizeObserver(resize).observe(stage);
-
-  (function loop(){
-    requestAnimationFrame(loop);
-    if(!document.getElementById('p-lungs').classList.contains('active')) return;
-    let target;
-    if(autoMode){
-      t += 1/60;
-      const [v, nm, desc] = breathValue(t);
-      target = v;
-      if(nm){ phaseName.textContent = nm; if(desc) phaseDesc.textContent = desc; }
-    }else{
-      target = manualTgt;
-      phaseName.textContent = `吸う量 ${Math.round(manualTgt*100)}%`;
-      phaseDesc.textContent = manualTgt > 0.66 ? '横隔膜がしっかり下がっている' : manualTgt > 0.33 ? '広がってきた' : 'ゆるんだ状態';
-    }
-    cur += (target-cur) * (reduceL ? 1 : 0.12);
-    for(const m of morphs) m.morphTargetInfluences[m.morphTargetDictionary['Inhale']] = cur;
-    if(ringMat) ringMat.emissiveIntensity = 0.35 + cur*0.85;
-    controls.update();
-    renderer.render(scene, camera);
-  })();
-
-  resize();
-  document.getElementById('lungSvg').style.display = 'none';
-  canvas.style.display = 'block';
-  document.getElementById('lungs3dPhase').style.display = 'block';
-  document.getElementById('lungs3dHint').style.display = 'block';
-}catch(err){
-  console.info('肺3D表示は利用できないためSVG表示を継続します:', err);
-}
-</script>
-
-<!-- ============ 姿勢 3D (Blender製GLB / 読み込めない環境ではSVGのまま) ============ -->
-<script type="module">
-try{
-  const THREE = await import('three');
-  const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js');
-  const {OrbitControls} = await import('three/addons/controls/OrbitControls.js');
-
-  const stage = document.getElementById('postureStage');
-  const canvas = document.getElementById('posture3dCanvas');
-  const gltf = await new GLTFLoader().loadAsync('assets/posture3d.glb');
-
-  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 300);
-  camera.position.set(5, 9, 40);
-  scene.add(new THREE.HemisphereLight(0xfff4e8, 0x33404f, 1.5));
-  const key = new THREE.DirectionalLight(0xffffff, 1.5);
-  key.position.set(10, 14, 16);
-  scene.add(key, gltf.scene);
-
-  const morphs = [];
-  const lungMats = [];
-  gltf.scene.traverse(o=>{
-    if(o.isMesh){
-      if(o.name.startsWith('Body')){
-        o.material.transparent = true; o.material.depthWrite = false; o.renderOrder = 2;
-      }
-      if(o.name.startsWith('Lung')) lungMats.push(o.material);
-      if(o.morphTargetDictionary && 'Slouch' in o.morphTargetDictionary) morphs.push(o);
-    }
-  });
-  const PINK = new THREE.Color('#e89b93'), BLUE = new THREE.Color('#8fb0da');
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0.5, 3.6, 0);
-  controls.enableDamping = true; controls.enablePan = false;
-  controls.minDistance = 16; controls.maxDistance = 64;
-  controls.minPolarAngle = Math.PI/2 - 0.6; controls.maxPolarAngle = Math.PI/2 + 0.45;
-
-  const ribEl = document.getElementById('p3dRib');
-  const organEl = document.getElementById('p3dOrgan');
-  const badge = document.getElementById('posture3dBadge');
-
-  // ---- 空気の粒アニメ(気管の中を流れる) ----
-  // Blender側と同じワープ関数(Blender座標系: x=前後, y=左右, z=上下)
-  const sstep = (e0,e1,x)=>{const t=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return t*t*(3-2*t);};
-  function warpPoint(x,y,z, s, c){
-    // Slouch
-    let dx = (-1.5*Math.exp(-(((z-6.0)/3.0)**2))*sstep(-1,2,z)
-              + 2.7*sstep(8.6,10.6,z)
-              + 0.5*Math.exp(-(((z-1.2)/1.6)**2))) * s;
-    let dz = -1.0*sstep(8.6,10.6,z) * s;
-    let nx = x+dx, nz = z+dz;
-    // ChinUp
-    if(c > 0){
-      const t = sstep(8.7,10.3,z), th = -0.52*t*c;
-      const px=0.4, pz=9.6, rx=nx-px, rz=nz-pz;
-      const ct=Math.cos(th), st=Math.sin(th);
-      nx = px + rx*ct + rz*st;
-      nz = pz - rx*st + rz*ct + 0.15*t*c;
-    }
-    return new THREE.Vector3(nx, nz, -y);   // Blender→three (Y-up変換)
-  }
-  // 通り道の制御点(Blenderのチューブと同一)+左右気管支
-  const MAIN = [[2.9,0,11.3],[2.5,0,11.1],[1.7,0,10.7],[0.85,0,10.0],[0.5,0,9.2],
-                [0.45,0,8.4],[0.5,0,7.4],[0.55,0,6.6]];
-  const BR = {
-    1:  [[0.5,0.5,6.1],[0.4,1.1,5.7],[0.35,1.5,5.3],[0.35,1.5,4.7]],
-    [-1]:[[0.5,-0.5,6.1],[0.4,-1.1,5.7],[0.35,-1.5,5.3],[0.35,-1.5,4.7]],
-  };
-  let curveL = null, curveR = null, lastWarpS = -1, lastWarpC = -1;
-  function rebuildCurves(s, c){
-    const mk = br => new THREE.CatmullRomCurve3(
-      MAIN.concat(br).map(p=>warpPoint(p[0],p[1],p[2], s, c)));
-    curveL = mk(BR[1]); curveR = mk(BR[-1]);
-  }
-  const N_AIR = 64;
-  const airGeo = new THREE.BufferGeometry();
-  airGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N_AIR*3), 3));
-  const airMat = new THREE.PointsMaterial({
-    color:0x8feaf8, size:0.48, transparent:true, opacity:0.95,
-    blending:THREE.AdditiveBlending, depthWrite:false});
-  const airPts = new THREE.Points(airGeo, airMat);
-  airPts.renderOrder = 3;
-  scene.add(airPts);
-  const airs = Array.from({length:N_AIR}, (_,i)=>({
-    t: (i/N_AIR + Math.random()*0.02) % 1,
-    side: i%2 ? 1 : -1,
-    ph: Math.random()*Math.PI*2 }));
-
-  let tgtSlouch = 0, tgtChin = 0, curS = -1, curC = -1;
-  function setPos(v){
-    tgtSlouch = Math.max(0, (v-2)/8);
-    tgtChin   = Math.max(0, (2-v)/2);
-  }
-  const posEl3 = document.getElementById('pos');
-  posEl3.addEventListener('input', ()=>setPos(+posEl3.value));
-  document.querySelectorAll('#posturePresets .chip').forEach(c=>
-    c.addEventListener('click', ()=>setPos(+posEl3.value)));
-  setPos(+posEl3.value);
-
-  function resize(){
-    const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w/h; camera.updateProjectionMatrix();
-  }
-  new ResizeObserver(resize).observe(stage);
-
-  const reduceP = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  (function loop(){
-    requestAnimationFrame(loop);
-    if(!document.getElementById('p-posture').classList.contains('active')) return;
-    const k = reduceP ? 1 : 0.1;
-    curS = curS<0 ? tgtSlouch : curS + (tgtSlouch-curS)*k;
-    curC = curC<0 ? tgtChin   : curC + (tgtChin-curC)*k;
-    for(const m of morphs){
-      m.morphTargetInfluences[m.morphTargetDictionary['Slouch']] = curS;
-      if('ChinUp' in m.morphTargetDictionary)
-        m.morphTargetInfluences[m.morphTargetDictionary['ChinUp']] = curC;
-    }
-    // 猫背になるほど肺が青ざめる(参考イラスト準拠)
-    for(const lm of lungMats){
-      lm.color.copy(PINK).lerp(BLUE, curS);
-      lm.emissive.copy(lm.color);
-    }
-    // 空気の粒: 通り道が曲がると遅く・乱れる
-    if(Math.abs(curS-lastWarpS)>0.004 || Math.abs(curC-lastWarpC)>0.004 || !curveL){
-      rebuildCurves(curS, curC); lastWarpS = curS; lastWarpC = curC;
-    }
-    const bad = Math.max(curS, curC*0.75);
-    const speed = (reduceP ? 0 : 1) * (0.0038 - 0.0026*bad);
-    const jit = 0.03 + 0.22*bad;
-    const posArr = airGeo.attributes.position.array;
-    const now = performance.now()/1000;
-    for(let i=0;i<N_AIR;i++){
-      const a = airs[i];
-      a.t += speed * (0.8 + 0.4*Math.sin(a.ph));
-      if(a.t >= 1){ a.t -= 1; a.side = -a.side; }
-      const cv = a.side>0 ? curveL : curveR;
-      const p = cv.getPoint(a.t);
-      posArr[i*3]   = p.x + Math.sin(now*7+a.ph)*jit;
-      posArr[i*3+1] = p.y + Math.cos(now*6+a.ph*1.3)*jit;
-      posArr[i*3+2] = p.z + Math.sin(now*5.5+a.ph*0.7)*jit;
-    }
-    airGeo.attributes.position.needsUpdate = true;
-    airMat.opacity = 0.9 - 0.45*bad;
-    // バッジ表示
-    if(curS > 0.45){
-      ribEl.textContent = '肋骨が開きにくい'; organEl.textContent = 'お腹がつぶれて横隔膜が下がりにくい';
-      badge.style.borderColor = '#e0708a'; badge.style.color = '#f0a3b5';
-    }else if(curC > 0.5){
-      ribEl.textContent = 'のどが詰まりやすい'; organEl.textContent = 'あご上げすぎ';
-      badge.style.borderColor = '#e0b060'; badge.style.color = '#f0cf8f';
-    }else{
-      ribEl.textContent = '肋骨が開く'; organEl.textContent = '横隔膜が下がりやすい';
-      badge.style.borderColor = 'var(--breath)'; badge.style.color = 'var(--breath)';
-    }
-    controls.update();
-    renderer.render(scene, camera);
-  })();
-
-  resize();
-  document.getElementById('postureSvg').style.display = 'none';
-  canvas.style.display = 'block';
-  badge.style.display = 'block';
-  document.getElementById('posture3dHint').style.display = 'block';
-}catch(err){
-  console.info('姿勢3D表示は利用できないためSVG表示を継続します:', err);
-}
-</script>
+<script src="assets/body.js"></script>
 </body>
 </html>
