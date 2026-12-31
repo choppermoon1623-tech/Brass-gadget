@@ -256,33 +256,52 @@
 
   <!-- ============ MOUTH ============ -->
   <section class="panel" id="p-mouth" role="tabpanel">
-    <div class="stage-grid">
-      <div class="stage illus" id="mouthStage">
-        <span class="tag">Oral Space</span>
-        <svg id="mouthSvg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid meet"></svg>
-        <canvas id="mouth3dCanvas" style="display:none;position:absolute;inset:0;touch-action:none;cursor:grab"></canvas>
-        <div id="mouth3dVol" style="display:none;position:absolute;right:12px;top:12px;background:rgba(13,38,48,.86);border:1px solid var(--breath);color:var(--breath);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.5;text-align:right">
-          響く部屋のひろさ<br>めやす <span id="mouth3dVolNum" style="font-size:19px;font-family:var(--en)">70</span> mL <span id="mouth3dVolRatio" style="opacity:.8">(×1.0)</span>
+    <div class="stage-grid mGrid">
+      <div>
+        <div class="stage illus" id="mouthStage">
+          <img id="mouthImg" src="assets/mouth-section.webp" alt="クラリネットを吹いているときの、口とのどの断面図">
+          <canvas id="mouthCanvas" hidden></canvas>
+          <svg id="mouthOver" aria-hidden="true"></svg>
+          <div id="mouthLabels" aria-hidden="true"></div>
+          <div class="mBadge"><span>断面の</span>広さ <b id="mouthRatio">×1.0</b></div>
+          <canvas id="mouth3dCanvas" style="touch-action:none;cursor:grab"></canvas>
+          <div id="mouth3dHint">ドラッグで回転できるよ</div>
         </div>
-        <div id="mouth3dHint" style="display:none;position:absolute;left:12px;bottom:10px;color:#1c6b7a;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:4px 10px;font-size:14px">ドラッグで回転できるよ</div>
+        <p class="mSay" id="mouthSay" aria-live="off"></p>
+        <p id="mouthStill" hidden>この端末では絵を動かせないので、ふつうの形だけを表示しているよ。</p>
+        <div class="card mPartsCard">
+          <h3><span class="dot"></span>部位をしらべる</h3>
+          <div class="presets" id="mouthParts"></div>
+          <p id="mouthInfo" aria-live="polite"></p>
+        </div>
       </div>
       <div class="side">
         <div class="card">
-          <h3><span class="dot"></span>口の中に「響く部屋」を作る</h3>
-          <p>音は口の中の空間で響くよ。あくびの直前みたいに<b>奥を縦に広げる</b>と、部屋が大きくなって響きが増える。スライダーで空間の広さを変えてみて。</p>
-        </div>
-        <div class="card">
-          <div class="ctrl">
-            <label>口の中の広さ<span id="vOpen">ふつう</span></label>
+          <h3><span class="dot"></span>口の中の広さ</h3>
+          <p>舌の高さで、口の中の広さと息の速さが変わる。<b>せまい所では息が速く、広い所ではゆっくり</b>。矢印の動きをくらべてみよう。</p>
+          <div class="ctrl" style="margin-top:14px">
+            <label for="open">広さ<span id="vOpen">ふつう</span></label>
             <input type="range" id="open" min="0" max="10" value="4">
           </div>
-          <div class="presets" style="margin-top:16px" id="mouthPresets">
-            <button class="chip" data-open="1">「イ」せまい</button>
-            <button class="chip" data-open="5">「オ」ふつう</button>
-            <button class="chip" data-open="9">あくびの喉</button>
+          <div class="presets" style="margin-top:14px" id="mouthPresets">
+            <button class="chip" data-open="0">「イ」せまい</button>
+            <button class="chip" data-open="4">「オ」ふつう</button>
+            <button class="chip" data-open="10">「ア」あくびの喉</button>
           </div>
         </div>
-        <p class="hint">広げるのは<b>口先より奥（のどの上）</b>。口先を開きすぎると音が散るので、奥の縦じわをイメージしてね。</p>
+        <div class="card">
+          <h3><span class="dot"></span>タンギングの舌</h3>
+          <div class="presets" id="mouthTongue">
+            <button class="chip" data-t="tu" aria-pressed="false">トゥ（舌先）</button>
+            <button class="chip" data-t="ku" aria-pressed="false">クゥ（舌の奥）</button>
+          </div>
+          <p style="margin-top:10px">トゥとクゥを交互に使うのが、速い曲の「ダブルタンギング」。金管やフルートは、リードのかわりに<b>上の歯のうらのあたり</b>に舌先をつけるよ。</p>
+        </div>
+        <div class="card mOpt">
+          <label class="mCheck"><input type="checkbox" id="mouthAir" checked> 息の流れを見せる</label>
+          <div class="toggle" id="mouthView" hidden><button class="on" data-v="2d">断面図</button><button data-v="3d">立体模型</button></div>
+        </div>
+        <p class="hint">広げるのは<b>口先より奥（のどの上）</b>。口先はしめたまま、奥だけ「あくびのはじめ」の形にするイメージで。</p>
       </div>
     </div>
   </section>
@@ -501,154 +520,6 @@ function breathLoop(){
     }
   }
   requestAnimationFrame(breathLoop);
-}
-
-/* ============ MOUTH (svg) ============ */
-const ms=document.getElementById('mouthSvg');
-const openEl=document.getElementById('open');
-function buildMouth(){
-  ms.innerHTML=`
-    <defs>
-      <linearGradient id="skinM" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fce4d4"/><stop offset="1" stop-color="#f2c6ab"/>
-      </linearGradient>
-      <linearGradient id="hairM" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#a3897b"/><stop offset="1" stop-color="#77604f"/>
-      </linearGradient>
-      <linearGradient id="tongueG" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#efadb3"/><stop offset="1" stop-color="#d5858d"/>
-      </linearGradient>
-      <radialGradient id="cavGrad" cx="48%" cy="40%" r="65%">
-        <stop offset="0" stop-color="rgba(111,214,230,.38)"/><stop offset="1" stop-color="rgba(111,214,230,.1)"/>
-      </radialGradient>
-    </defs>
-
-    <!-- 横顔（右向き） -->
-    <path d="M196 30 C252 28 302 58 316 108 C320 122 324 132 322 140 C320 148 316 152 318 158 C326 166 342 176 347 186 C350 193 342 196 334 197 C330 199 330 203 333 206 C341 210 343 217 338 221 C336 223 336 225 338 227 C343 232 341 241 332 244 C327 246 325 249 328 254 C335 261 337 273 330 281 C320 293 305 301 293 306 C287 318 284 336 284 356 L284 420 L150 420 C152 384 150 352 140 326 C102 288 84 226 90 166 C96 96 136 34 196 30 Z" fill="url(#skinM)" stroke="#e0b299" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M305 92 C296 56 250 26 198 28 C140 32 96 92 90 164 C86 220 100 272 126 302 C118 266 116 238 126 222 C138 244 154 252 166 248 C152 220 150 190 160 168 C218 174 276 148 300 114 C304 106 306 98 305 92 Z" fill="url(#hairM)"/>
-    <path d="M172 196 C160 186 148 192 150 208 C152 226 166 240 178 236 C186 232 186 218 180 212 C176 206 178 200 172 196 Z" fill="url(#skinM)" stroke="#dcab92" stroke-width="1.5"/>
-    <path d="M160 206 C160 216 166 226 172 228" fill="none" stroke="#dcab92" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M331 190 Q338 190 341 186" fill="none" stroke="#dba68b" stroke-width="2.2" stroke-linecap="round"/>
-
-    <!-- のど（咽頭）・食道・喉頭・気管 -->
-    <path d="M216 176 C216 164 226 158 234 160 C240 162 244 168 244 176 L244 312 C242 322 234 330 224 332 L216 332 Z" fill="#dc989c"/>
-    <path d="M216 332 L230 332 L236 420 L222 420 Z" fill="#dda4a7"/>
-    <path d="M232 332 C230 320 236 310 246 306 C254 310 258 320 256 332 Z" fill="#c5d6df" stroke="#9fb9c6" stroke-width="1.5"/>
-    <path d="M230 332 L258 332 L264 420 L236 420 Z" fill="#d8e4ea" stroke="#a8c0cd" stroke-width="2"/>
-    <g fill="none" stroke="#a8c0cd" stroke-width="2.5" stroke-linecap="round">
-      <path d="M230.8 344 Q244.8 348 258.8 344"/>
-      <path d="M231.6 356 Q245.6 360 259.6 356"/>
-      <path d="M232.5 368 Q246.5 372 260.5 368"/>
-      <path d="M233.3 380 Q247.3 384 261.3 380"/>
-      <path d="M234.1 392 Q248.1 396 262.1 392"/>
-      <path d="M234.9 404 Q248.9 408 262.9 404"/>
-    </g>
-    <path d="M238 312 C241 302 248 294 256 290 C257 296 253 305 246 313 C242 316 239 315 238 312 Z" fill="#eebd8e" stroke="#d19f6b" stroke-width="1.5"/>
-
-    <!-- 鼻腔 -->
-    <path d="M244 158 C270 150 300 152 314 162 C320 170 325 179 329 186 C324 191 316 193 308 193 L258 194 C250 194 244 188 242 178 C241 170 242 162 244 158 Z" fill="#efb6bb"/>
-    <g fill="none" stroke="#d998a0" stroke-width="5" stroke-linecap="round" opacity=".9">
-      <path d="M302 170 q-12 7 -9 19"/>
-      <path d="M286 174 q-11 6 -8 17"/>
-      <path d="M270 178 q-9 5 -7 14"/>
-    </g>
-
-    <!-- 硬口蓋（口の天井・骨） -->
-    <path d="M258 196 L312 195 C317 197 318 202 315 206 C294 201 272 200 260 206 C254 206 253 199 258 196 Z" fill="#f6cdb9" stroke="#e2ac94" stroke-width="1.5"/>
-
-    <!-- 軟口蓋（動く） -->
-    <path id="softPalate" fill="#db8f96" stroke="#c67a82" stroke-width="1.4"/>
-
-    <!-- 舌（動く） -->
-    <path id="tongue" fill="url(#tongueG)" stroke="#c1707a" stroke-width="2"/>
-    <path id="tongueHi" fill="none" stroke="rgba(166,84,96,.4)" stroke-width="1.8" stroke-linecap="round"/>
-
-    <!-- 口の中の空間（動く・ハイライト） -->
-    <path id="cavity" fill="url(#cavGrad)" stroke="var(--breath)" stroke-width="2" stroke-opacity=".85"/>
-
-    <!-- 歯 -->
-    <path d="M311 205 C316 205 319 207 319 210 L316 220 C315 224 311 224 310 220 L308 210 C308 207 309 205 311 205 Z" fill="#fffdf7" stroke="#e3d9c4" stroke-width="1"/>
-    <path d="M308 242 L308 233 C308 229 311 227 314 228 C317 229 318 231 318 234 L318 242 Z" fill="#fffdf7" stroke="#e3d9c4" stroke-width="1"/>
-
-    <!-- 唇 -->
-    <path d="M332 205 C342 209 344 217 338 221 L333 219 C335 214 334 209 332 205 Z" fill="#e5a08b"/>
-    <path d="M335 227 C342 231 341 240 332 243 L330 239 C334 235 336 231 335 227 Z" fill="#eeb29e"/>
-
-    <!-- 音の波 -->
-    <circle id="wave1" cx="288" cy="210" r="14" fill="none" stroke="var(--breath)" stroke-width="2.4" opacity="0"/>
-    <circle id="wave2" cx="288" cy="210" r="14" fill="none" stroke="var(--breath)" stroke-width="2.4" opacity="0"/>
-
-    <!-- ラベル -->
-    <g font-family="var(--jp)">
-      <rect x="292" y="330" width="104" height="26" rx="13" fill="rgba(13,38,48,.86)" stroke="var(--breath)" stroke-width="1"/>
-      <text x="344" y="347" text-anchor="middle" fill="var(--breath)" font-size="13" font-weight="700">響く空間</text>
-      <line id="cavLead" x1="308" y1="331" stroke="var(--breath)" stroke-width="1.2" stroke-dasharray="3 3" opacity=".75"/>
-      <text x="276" y="272" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">舌</text>
-      <text x="230" y="250" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" opacity=".95">の</text>
-      <text x="230" y="263" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" opacity=".95">ど</text>
-      <text x="283" y="177" text-anchor="middle" fill="#a34e59" font-size="11" font-weight="700">鼻</text>
-    </g>
-  `;
-}
-buildMouth();
-function updMouth(){
-  const v=+openEl.value, o=v/10;
-  const f=n=>n.toFixed(1);
-  // 舌：奥（ドーム）が下がって空間が縦に広がる
-  const tipY=226+o*2;
-  const domeX=274-o*8, domeY=210+o*38;
-  const rootY=260+o*10;
-  // 軟口蓋：開くと持ち上がる（あくびの喉）
-  const velX=240-o*5, velY=222-o*20;
-  ms.querySelector('#tongue').setAttribute('d',
-    `M305 ${f(tipY)} C297 ${f(tipY-8)} ${f(domeX+20)} ${f(domeY)} ${f(domeX)} ${f(domeY)}`
-    +` C${f(domeX-20)} ${f(domeY+1)} 252 ${f(domeY+16)} 246 ${f(rootY)}`
-    +` C242 ${f(rootY+14)} 242 288 248 296`
-    +` C260 302 276 296 290 280 C300 266 304 246 305 ${f(tipY)} Z`);
-  ms.querySelector('#tongueHi').setAttribute('d',
-    `M300 ${f(tipY+9)} C294 ${f(tipY+3)} ${f(domeX+18)} ${f(domeY+9)} ${f(domeX)} ${f(domeY+9)}`
-    +` C${f(domeX-15)} ${f(domeY+10)} 257 ${f(domeY+23)} 251 ${f(rootY+2)}`
-    +` M287 ${f(tipY+22)} C${f(domeX+10)} ${f(domeY+22)} 262 ${f(domeY+30)} 255 ${f(rootY+10)}`);
-  ms.querySelector('#softPalate').setAttribute('d',
-    `M258 195 C250 198 ${f(velX+9)} ${f(velY-10)} ${f(velX+2)} ${f(velY-2)}`
-    +` C${f(velX-2)} ${f(velY+2)} ${f(velX-1)} ${f(velY+6)} ${f(velX+3)} ${f(velY+7)}`
-    +` C${f(velX+9)} ${f(velY+8)} ${f(velX+13)} ${f(velY+2)} 258 204 C255 201 255 198 258 195 Z`);
-  ms.querySelector('#cavity').setAttribute('d',
-    `M307 209 C290 203 270 202 261 207`
-    +` C${f(velX+12)} ${f(velY+4)} ${f(velX+6)} ${f(velY+8)} ${f(velX+2)} ${f(velY+10)}`
-    +` Q240 ${f((velY+rootY)/2+5)} 245 ${f(rootY-4)}`
-    +` C250 ${f(domeY+15)} ${f(domeX-18)} ${f(domeY+1)} ${f(domeX)} ${f(domeY)}`
-    +` C${f(domeX+20)} ${f(domeY)} 297 ${f(tipY-8)} 304 ${f(tipY-1)}`
-    +` L307 218 Z`);
-  // 波の中心＝空洞の中央
-  const cx=(304+domeX)/2-2, cy=(207+domeY)/2+2;
-  window._mouthCav={x:cx,y:cy};
-  const lead=ms.querySelector('#cavLead');
-  if(lead){lead.setAttribute('x2',cx);lead.setAttribute('y2',cy+8);}
-  document.getElementById('vOpen').textContent = v<=2?'せまい':v<=6?'ふつう':'広い';
-}
-openEl.addEventListener('input',updMouth);updMouth();
-document.querySelectorAll('#mouthPresets .chip').forEach(c=>c.addEventListener('click',()=>{
-  document.querySelectorAll('#mouthPresets .chip').forEach(x=>x.classList.remove('on'));
-  c.classList.add('on');openEl.value=c.dataset.open;fill(openEl);updMouth();
-}));
-let wt=0;
-function mouthLoop(){
-  if(mode==='mouth'&&!reduce){
-    wt++;
-    const v=+openEl.value, base=14+v*5;
-    const cav=window._mouthCav||{x:262,y:190};
-    const w1=ms.querySelector('#wave1'),w2=ms.querySelector('#wave2');
-    if(w1&&w2){
-      const t1=(wt%120)/120, t2=((wt+60)%120)/120;
-      [[w1,t1],[w2,t2]].forEach(([w,t])=>{
-        w.setAttribute('cx',cav.x);w.setAttribute('cy',cav.y);
-        w.setAttribute('r',base*(0.3+t*1.5));
-        w.setAttribute('opacity',(1-t)*0.5*(0.4+v/14));
-      });
-    }
-  }
-  requestAnimationFrame(mouthLoop);
 }
 
 /* ============ LUNGS (svg) ============ */
@@ -998,10 +869,12 @@ function paceFrame(ts){
 
 /* ---------- boot ---------- */
 sizeBreath();
-breathLoop();mouthLoop();lungLoop();postureLoop();paceFrame();
+breathLoop();lungLoop();postureLoop();paceFrame();
 </script>
 
-<!-- ============ 口の中の空間 3D (Blender製GLB / 読み込めない環境ではSVGのまま) ============ -->
+<script src="assets/mouth.js"></script>
+
+<!-- ============ 口の中の空間 3D (Blender製GLB / 読み込めない環境では断面図だけ) ============ -->
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -1047,11 +920,6 @@ try{
   const cavMat = cavity.material;
   cavMat.transparent = true; cavMat.depthWrite = false;
 
-  // Blender実測の空洞体積: ふつう1.763 / イ1.146 / あくび3.361 (→ふつう≒70mLに換算)
-  const V0=1.763, V1=1.146, V2=3.361, ML=70/V0;
-  const volNum = document.getElementById('mouth3dVolNum');
-  const volRatio = document.getElementById('mouth3dVolRatio');
-
   // 目標値へなめらかに追従(プリセット切替もふわっと動く)
   let tgtNi = 0, tgtYw = 0, curNi = -1, curYw = -1;
   function setOpen(v){
@@ -1066,9 +934,6 @@ try{
       m.morphTargetInfluences[m.morphTargetDictionary['Narrow_I']] = curNi;
       m.morphTargetInfluences[m.morphTargetDictionary['Yawn']] = curYw;
     }
-    const vol = V0 + curNi*(V1-V0) + curYw*(V2-V0);
-    volNum.textContent = Math.round(vol*ML);
-    volRatio.textContent = `(×${(vol/V0).toFixed(1)})`;
   }
   const openEl3 = document.getElementById('open');
   openEl3.addEventListener('input', ()=>setOpen(+openEl3.value));
@@ -1090,7 +955,7 @@ try{
   let t = 0;
   (function loop(){
     requestAnimationFrame(loop);
-    if(!document.getElementById('p-mouth').classList.contains('active')) return;
+    if(!stage.classList.contains('is3d')||!document.getElementById('p-mouth').classList.contains('active')) return;
     t += 0.016;
     if(!reduce3) cavMat.emissiveIntensity = 0.3 + 0.22*(1+Math.sin(t*2.2))/2;
     applyMorph();
@@ -1098,12 +963,9 @@ try{
     renderer.render(scene, camera);
   })();
 
-  // --- 成功: SVGから3Dへ差し替え ---
+  // --- 成功: 「立体模型」の切りかえを出す ---
   resize();
-  document.getElementById('mouthSvg').style.display = 'none';
-  canvas.style.display = 'block';
-  document.getElementById('mouth3dVol').style.display = 'block';
-  document.getElementById('mouth3dHint').style.display = 'block';
+  document.getElementById('mouthView').hidden = false;
 }catch(err){
   console.info('3D表示は利用できないためSVG表示を継続します:', err);
 }
