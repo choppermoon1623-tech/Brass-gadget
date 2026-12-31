@@ -316,3 +316,7 @@ footer::before{content:"";display:block;height:33px;margin-bottom:22px;backgroun
 .mBadge small{font-size:14px;font-weight:700}
 @media(max-width:600px){.mBadge small{display:none}.bBar{width:70px}}
 @media(max-width:600px){#lungStage .mBadge{display:flex;align-items:center;gap:8px;padding:3px 9px}#lungStage .bBar{width:48px;margin:0}}
+/* 息の流れ（唇のすき間） */
+.apFront{position:absolute;left:2%;top:2.4%;width:26%;z-index:3}
+#apFront{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid #143a42;box-sizing:border-box;background:#f6c79f}
+.apFront>span{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:#143a42;color:#fff;font-size:14px;font-weight:700;line-height:1.5;padding:2px 12px;border-radius:14px;white-space:nowrap}

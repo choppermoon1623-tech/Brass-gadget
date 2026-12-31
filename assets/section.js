@@ -9,7 +9,8 @@ const curve=p=>{let d=`M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
 const NS='http://www.w3.org/2000/svg', el=(p,n,a={})=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
 
 /* 絵：stage の中の img と canvas を使う。frame は img がおおう範囲（元の絵の座標） */
-function mesh({stage,img,canvas,still,view,frame,warp,nx=116,ny=92}){
+function mesh({stage,img,canvas,still,view,frame,warp,nx=116,ny=92,rows}){
+  if(rows)ny=rows.length-1;   // rows：横の区切り線を自分で決めるとき（元の絵の y）
   const m={ok:false,started:false}; let gl=null,buf,pos,rest,count;
   const fail=()=>{gl=null;m.ok=false;canvas.hidden=true;};
   img.style.left=(frame[0]-view[0])/view[2]*100+'%';img.style.top=(frame[1]-view[1])/view[3]*100+'%';
@@ -25,7 +26,7 @@ function mesh({stage,img,canvas,still,view,frame,warp,nx=116,ny=92}){
       for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
       gl.clearColor(.992,.98,.957,1);
       rest=[];const uv=[],ix=[];
-      for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){uv.push(i/nx,j/ny);rest.push([frame[0]+frame[2]*i/nx,frame[1]+frame[3]*j/ny]);}
+      for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const y=rows?rows[j]:frame[1]+frame[3]*j/ny;uv.push(i/nx,(y-frame[1])/frame[3]);rest.push([frame[0]+frame[2]*i/nx,y]);}
       for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;ix.push(a,b,a+1,a+1,b,b+1);}
       pos=new Float32Array(rest.length*2);count=ix.length;
       const at=(n,b)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);};
