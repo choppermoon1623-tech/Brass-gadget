@@ -10,7 +10,7 @@
 <style>
   :root{
     --bg:#0d2630; --bg2:#123540; --bg3:#0a1d25; --panel:#16424f;
-    --brass:#e6a93f; --brass-d:#b87d22;
+    --brass:#e6a93f; --brass-d:#8f5f0e;
     --breath:#6fd6e6; --coral:#e89178;
     --text:#e9f4f4; --muted:#8aabb3; --line:rgba(255,255,255,.09);
     --good:#7fd6a8; --warn:#e8916f;
@@ -32,7 +32,7 @@
   header{margin-bottom:26px}
   .eyebrow{
     font-family:var(--en);font-weight:700;letter-spacing:.32em;
-    text-transform:uppercase;font-size:12px;color:var(--brass);
+    text-transform:uppercase;font-size:14px;color:var(--brass);
     display:flex;align-items:center;gap:12px;
   }
   .eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--brass-d),transparent)}
@@ -40,19 +40,19 @@
   h1 .acc{color:var(--breath)}
   .lead{color:var(--muted);max-width:56ch;font-size:15px}
   .lead b{color:var(--text)}
-  .backlink{display:inline-block;margin:10px 14px 0 0;font-size:13px;color:var(--breath);text-decoration:none;border-bottom:1px dashed rgba(111,214,230,.5)}
+  .backlink{display:inline-block;margin:10px 14px 0 0;font-size:14px;color:var(--breath);text-decoration:none;border-bottom:1px dashed rgba(111,214,230,.5)}
   .backlink:hover{color:#fff}
 
   .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px}
   .card h3{font-size:15px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
   .card h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--brass);flex:none}
-  .card p{font-size:13.5px;color:var(--muted)}
+  .card p{font-size:14px;color:var(--muted)}
   .card p b{color:var(--text)}
 
   .presets{display:flex;flex-wrap:wrap;gap:8px}
   .chip{
     appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.03);
-    color:var(--text);font-family:var(--jp);font-weight:700;font-size:13px;
+    color:var(--text);font-family:var(--jp);font-weight:700;font-size:14px;
     padding:8px 13px;border-radius:999px;cursor:pointer;transition:.16s;white-space:nowrap;
   }
   .chip:hover{border-color:var(--brass);color:var(--brass)}
@@ -69,7 +69,7 @@
   }
   .stage .tag{
     position:absolute;top:14px;left:14px;font-family:var(--en);font-weight:700;
-    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    font-size:14px;letter-spacing:.22em;text-transform:uppercase;
     color:#1c6b7a;background:rgba(255,255,255,.85);
     padding:5px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.08);z-index:2;
   }
@@ -91,6 +91,10 @@
     font-family:var(--jp);font-weight:900;font-size:21px;border-radius:14px;
     padding:14px 4px;cursor:pointer;transition:.12s;min-height:58px;
   }
+  .answers.twelve{grid-template-columns:repeat(6,1fr)}
+  @media(max-width:620px){.answers.twelve{grid-template-columns:repeat(4,1fr)}}
+  .ansBtn.k12{font-size:17px;min-height:56px;padding:6px 2px;line-height:1.25}
+  .ansBtn.k12 small{display:block;font-size:14px;font-weight:700;color:#4c6167}
   .ansBtn:hover{border-color:#6fd6e6}
   .ansBtn:active{transform:scale(.96)}
   .ansBtn:disabled{opacity:.45;cursor:default}
@@ -106,37 +110,28 @@
   .bigbtn.stop{background:linear-gradient(90deg,var(--coral),#f0a88e)}
 
   .resultBox{text-align:center}
-  .resultBox .rank{font-family:var(--en);font-weight:700;font-size:64px;line-height:1;color:#b87d22}
+  .resultBox .rank{font-family:var(--en);font-weight:700;font-size:64px;line-height:1;color:#8f5f0e}
+  .resultBox .rank small{font-family:var(--jp);font-size:20px;margin-left:6px}
   .resultBox .sc{font-size:17px;font-weight:900;color:#123540;margin-top:6px}
-  .resultBox .cm{font-size:14px;font-weight:700;color:#5a7a84;margin-top:4px}
+  .resultBox .cm{font-size:14px;font-weight:700;color:#4c6167;margin-top:4px}
 
   .statRow{display:flex;gap:18px;font-family:var(--en);font-weight:700;font-size:14px}
   .statRow .v{color:var(--breath);font-size:22px}
   .statRow div{text-align:center}
-  .statRow small{display:block;font-family:var(--jp);font-size:11px;color:var(--muted);letter-spacing:.1em}
+  .statRow small{display:block;font-family:var(--jp);font-size:14px;color:var(--muted);letter-spacing:.1em}
 
-  .hint{font-size:13px;color:var(--muted);border-left:3px solid var(--brass);padding:2px 0 2px 12px;margin-top:16px}
+  .hint{font-size:14px;color:var(--muted);border-left:3px solid var(--brass);padding:2px 0 2px 12px;margin-top:16px}
   .hint b{color:var(--coral)}
 
-  footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
+  footer{margin-top:34px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
   footer b{color:var(--brass)}
   footer a{color:var(--breath)}
 </style>
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/icons.js"></script>
+<script src="assets/app.js"></script>
 
 <style>
-  footer .gnav-cur{margin-bottom:12px}
-  footer .gnav-cur b{color:var(--brass)}
-  .gnav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
-  .gnav a{
-    display:inline-block;font-size:11.5px;font-weight:700;text-decoration:none;
-    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;transition:.15s;
-    background:rgba(255,255,255,.03);
-  }
-  .gnav a:hover{color:var(--brass);border-color:var(--brass)}
-  .gnav a.cur{background:var(--brass);color:#1a1206;border-color:var(--brass);pointer-events:none}
-  .gnav a.home{color:var(--breath);border-color:rgba(111,214,230,.4)}
-  .gnav a.home:hover{color:#fff}
-  footer .gnav-credit{font-size:11.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -145,7 +140,6 @@
     <div class="eyebrow">Brass Band · Note Flash Cards</div>
     <h1>音符を<span class="acc">瞬読</span>する。</h1>
     <p class="lead">五線譜の音符をパッと見て、すぐ「ドレミ」で答えるトレーニング。<b>考えるより先に指が動く</b>ようになったら合格！毎日1回、60秒チャレンジをやってみよう。</p>
-    <a class="backlink" href="index.html">← ホーム（メニューにもどる）</a>
   </header>
 
   <div class="grid2">
@@ -223,9 +217,7 @@
   </div>
 
   <footer>
-    <p class="gnav-cur">機能④ <b>フラッシュカード</b></p>
-    <nav class="gnav"><a class="home" href="index.html">🏠 ホーム</a><a href="breath-guide.html">①呼吸と身体ガイド</a><a href="note-names.html">②ドイツ音名ガイド</a><a href="fingering.html">③運指表</a><a href="flashcards.html" class="cur">④フラッシュカード</a><a href="rhythm-sequencer.html">⑤リズムシーケンサー</a><a href="rhythm-trainer.html">⑥リズムトレーニング</a><a href="recorder.html">⑦録音モード</a><a href="tuner-metronome.html">⑧チューナー＆メトロノーム</a><a href="harmony-trainer.html">⑨ハーモニートレーナー</a><a href="ensemble.html">⑩基礎合奏メニュー</a><a href="advisor.html">⑪お悩み相談チャート</a><a href="reference-library.html">⑫参考音源ライブラリ</a><a href="event-calendar.html">⑬イベントカレンダー</a></nav>
-    <div class="gnav-credit">吹奏楽部サポートアプリ ／ ブラウザだけで動く・インストール不要・スマホ対応</div>
+    <div>吹奏楽部サポートアプリ ／ 登録不要・ブラウザだけで動きます</div>
   </footer>
 </div>
 
@@ -235,7 +227,10 @@ const SOLFN=['ド','レ','ミ','ファ','ソ','ラ','シ'];
 const PC2SOLF={0:0,2:1,4:2,5:3,7:4,9:5,11:6};
 const GN=['C','Des','D','Es','E','F','Ges','G','As','A','B','H'];
 const GK=['ツェー','デス','デー','エス','エー','エフ','ゲス','ゲー','アス','アー','ベー','ハー'];
-const SOLF12=['ド','ド♯/レ♭','レ','レ♯/ミ♭','ミ','ファ','ファ♯/ソ♭','ソ','ソ♯/ラ♭','ラ','シ♭','シ'];
+/* 黒鍵は♯・♭の両方の名前を見せる */
+const GS={1:['Cis','ツィス'],3:['Dis','ディス'],6:['Fis','フィス'],8:['Gis','ギス'],10:['Ais','アイス']};
+const gName=i=>GS[i]?GS[i][0]+'/'+GN[i]:GN[i], gKana=i=>GS[i]?GS[i][1]+'/'+GK[i]:GK[i];
+const SOLF12=['ド','ド♯/レ♭','レ','レ♯/ミ♭','ミ','ファ','ファ♯/ソ♭','ソ','ソ♯/ラ♭','ラ','ラ♯/シ♭','シ'];
 
 /* ---- 出題プール（幹音のみ） ---- */
 const POOLS={
@@ -286,12 +281,12 @@ function blip(ok){
 
 /* ---- 状態 ---- */
 let clef='treble',lv=1,mode=60,ansMode='solf',kan=0,accOn=0;
-let running=false,score=0,streak=0,okN=0,ngN=0,times=[],cur=null,last=null,endAt=0,timerIv=null,lock=false,qT=0;
+let running=false,score=0,streak=0,okN=0,ngN=0,times=[],cur=null,last=null,endAt=0,timerIv=null,lock=false,qT=0,qTimer=0;
 const weight={};
 
 function bestKey(){return `fc_${clef}_${lv}_${mode}_${ansMode}_${kan}_${accOn?'a':'n'}`;}
 function loadBest(){
-  $('sBest').textContent=localStorage.getItem(bestKey())||0;
+  $('sBest').textContent=BG.store.get(bestKey())||0;
   const am=ansMode==='solf'?'ドレミ':'ドイツ音名・'+({0:'C管',2:'B♭管',9:'E♭管',7:'F管'})[kan];
   $('bestNote').innerHTML=`いまの設定（${clef==='treble'?'ト音':'ヘ音'}・レベル${lv}${accOn?'・♯♭あり':''}・${mode?mode+'秒':'れんしゅう'}・${am}）のベスト記録だよ。`;
 }
@@ -302,7 +297,7 @@ function correctIdx(c){
   return PC2SOLF[c.base%12];
 }
 function ansLabel(i){
-  if(ansMode==='ger')return `${GN[i]}（${GK[i]}）`;
+  if(ansMode==='ger')return `${gName(i)}（${gKana(i)}）`;
   return accOn?SOLF12[i]:SOLFN[i];
 }
 
@@ -340,12 +335,12 @@ function answer(i){
     if(weight[cur.key])weight[cur.key]=Math.max(0,weight[cur.key]-1);
     $('feed').textContent=dt<1200?'はやい！':'せいかい！';$('feed').className='feedback ok';
     btns[i].classList.add('ok');blip(true);
-    lock=true;setTimeout(()=>{btns[i].classList.remove('ok');lock=false;$('feed').textContent='';nextOrEnd();},160);
+    lock=true;qTimer=setTimeout(()=>{btns[i].classList.remove('ok');lock=false;$('feed').textContent='';nextOrEnd();},160);
   }else{
     streak=0;ngN++;weight[cur.key]=(weight[cur.key]||0)+3;
     $('feed').textContent=`ざんねん…${ansMode==='solf'?'これは':'実音は'}「${ansLabel(correct)}」`;$('feed').className='feedback ng';
     btns[i].classList.add('ng');btns[correct].classList.add('ok');blip(false);
-    lock=true;setTimeout(()=>{btns.forEach(b=>b.classList.remove('ok','ng'));lock=false;$('feed').textContent='';nextOrEnd();},1000);
+    lock=true;qTimer=setTimeout(()=>{btns.forEach(b=>b.classList.remove('ok','ng'));lock=false;$('feed').textContent='';nextOrEnd();},1000);
   }
   hud();stats();
 }
@@ -367,6 +362,7 @@ function stats(){
 
 /* ---- 開始・終了 ---- */
 function start(){
+  clearTimeout(qTimer);document.querySelectorAll('.ansBtn').forEach(b=>b.classList.remove('ok','ng'));
   running=true;score=0;streak=0;okN=0;ngN=0;times=[];lock=false;
   hud();$('feed').textContent='';
   $('goBtn').textContent='■ やめる';$('goBtn').classList.add('stop');
@@ -383,34 +379,39 @@ function start(){
   }else{$('hTimeWrap').style.display='none';}
   showQ();
 }
-function finish(){
+function finish(abort){
+  const full=!mode||performance.now()>=endAt-50;   // 時間いっぱいまでやったか
   running=false;clearInterval(timerIv);
   $('goBtn').textContent='▶ もう一回';$('goBtn').classList.remove('stop');
   document.querySelectorAll('.ansBtn').forEach(b=>b.disabled=true);
-  const best=+(localStorage.getItem(bestKey())||0);
+  if(abort===true||!full){
+    $('cardArea').innerHTML=`<div class="resultBox"><div class="sc">とちゅうで終わり（${score}問 正解）</div><div class="cm">最後までやると記録に残るよ</div></div>`;
+    $('feed').textContent='';loadBest();return;
+  }
+  const best=+(BG.store.get(bestKey())||0);
   const newBest=score>best;
-  if(newBest)localStorage.setItem(bestKey(),score);
+  if(newBest)BG.store.set(bestKey(),score);
   loadBest();
   if(mode){
     const per=score*(60/mode);
     const rank=per>=40?'S':per>=30?'A':per>=20?'B':per>=10?'C':'D';
     const cm={S:'すごい！瞬読マスター！',A:'合格レベル！本番の初見も安心',B:'いい調子！毎日やれば必ず速くなる',C:'まずは五線の中を確実に',D:'あせらず1音ずつ。明日また挑戦！'}[rank];
     $('cardArea').innerHTML=`<div class="resultBox">
-      <div class="rank">${rank}</div>
-      <div class="sc">${score}問 正解${newBest?'　🏆 新記録！':''}</div>
+      <div class="rank">${score}<small>問 正解</small></div>
+      <div class="sc">ランク ${rank}${newBest?'　新記録！':''}</div>
       <div class="cm">${cm}</div></div>`;
     $('feed').textContent='';
   }else{
     $('cardArea').innerHTML=`<div class="resultBox"><div class="sc">おつかれさま！ ${score}問 正解</div></div>`;
   }
 }
-$('goBtn').addEventListener('click',()=>{running?finish():start();});
+$('goBtn').addEventListener('click',()=>{if(running){finish();return;}start();document.querySelector('.stage').scrollIntoView({block:'start'});});
 
 /* ---- 回答ボタン・設定 ---- */
 function buildAnswers(){
   const el=$('answers');el.innerHTML='';
   const twelve=ansMode==='ger'||accOn;
-  el.style.gridTemplateColumns=twelve?'repeat(6,1fr)':'';
+  el.classList.toggle('twelve',twelve);
   if(!twelve){
     SOLFN.forEach((s,i)=>{
       const b=document.createElement('button');
@@ -421,8 +422,8 @@ function buildAnswers(){
   }else if(ansMode==='ger'){
     GN.forEach((g,i)=>{
       const b=document.createElement('button');
-      b.className='ansBtn';b.style.fontSize='17px';b.style.minHeight='54px';
-      b.innerHTML=`${g}<small style="display:block;font-size:10px;font-weight:700;color:#5a7a84">${GK[i]}</small>`;
+      b.className='ansBtn k12';
+      b.innerHTML=`${gName(i)}<small>${GS[i]?GS[i][1]+'<br>'+GK[i]:GK[i]}</small>`;
       b.disabled=!running;
       b.addEventListener('click',()=>answer(i));
       el.appendChild(b);
@@ -430,7 +431,7 @@ function buildAnswers(){
   }else{
     SOLF12.forEach((s,i)=>{
       const b=document.createElement('button');
-      b.className='ansBtn';b.style.fontSize=s.length>2?'13px':'19px';b.style.minHeight='54px';
+      b.className='ansBtn k12';
       b.textContent=s;b.disabled=!running;
       b.addEventListener('click',()=>answer(i));
       el.appendChild(b);
@@ -440,9 +441,9 @@ function buildAnswers(){
 buildAnswers();
 function bindPick(id,attr,cb){
   document.querySelectorAll('#'+id+' .chip').forEach(c=>c.addEventListener('click',()=>{
+    if(running)finish(true);   // 先に終わらせてから設定を変える
     document.querySelectorAll('#'+id+' .chip').forEach(x=>x.classList.remove('on'));
     c.classList.add('on');cb(c.dataset[attr]);
-    if(running)finish();
     loadBest();
   }));
 }
@@ -452,8 +453,13 @@ bindPick('modePick','m',v=>mode=+v);
 bindPick('ansPick','a',v=>{ansMode=v;$('kanRow').style.display=v==='ger'?'':'none';buildAnswers();});
 bindPick('kanPick','k',v=>kan=+v);
 bindPick('accPick','x',v=>{accOn=+v;buildAnswers();});
-$('cardArea').innerHTML='<div class="resultBox"><div class="sc">「▶ スタート」でスタート！</div><div class="cm">音符を見て、下のドレミボタンを押そう</div></div>';
+$('cardArea').innerHTML='<div class="resultBox"><div class="sc">60秒で何問読めるかな？</div><div class="cm">音符を見て、下のドレミボタンを押そう</div></div>';
 $('hTimeWrap').style.display='none';
+/* 自分の楽器に合わせて、音部記号と管を先に選んでおく */
+{const me=BG.getInst(), kanOf={cl:2,tp:2,ts:2,as:9,bs:9,hr:7}[me];
+  const press=(id,sel)=>{const c=document.querySelector('#'+id+' .chip'+sel);if(c)c.click();};
+  if(['tb','eu','tu','cb'].includes(me))press('clefPick','[data-c=bass]');
+  if(kanOf)press('kanPick',`[data-k="${kanOf}"]`);}
 loadBest();
 </script>
 </body>

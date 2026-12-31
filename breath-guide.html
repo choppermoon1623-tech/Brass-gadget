@@ -14,11 +14,11 @@
     --bg3:#0a1d25;
     --panel:#16424f;
     --brass:#e6a93f;
-    --brass-d:#b87d22;
+    --brass-d:#8f5f0e;
     --breath:#6fd6e6;
     --breath-soft:rgba(111,214,230,.16);
     --coral:#e89178;
-    --coral-d:#c46a52;
+    --coral-d:#a63f25;
     --text:#e9f4f4;
     --muted:#8aabb3;
     --line:rgba(255,255,255,.09);
@@ -45,7 +45,7 @@
   header{margin-bottom:26px}
   .eyebrow{
     font-family:var(--en);font-weight:700;letter-spacing:.32em;
-    text-transform:uppercase;font-size:12px;color:var(--brass);
+    text-transform:uppercase;font-size:14px;color:var(--brass);
     display:flex;align-items:center;gap:12px;
   }
   .eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--brass-d),transparent)}
@@ -97,7 +97,7 @@
   .stage canvas, .stage svg{display:block;width:100%;height:100%}
   .stage .tag{
     position:absolute;top:14px;left:14px;font-family:var(--en);font-weight:700;
-    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    font-size:14px;letter-spacing:.22em;text-transform:uppercase;
     color:var(--breath);background:rgba(13,38,48,.7);
     padding:5px 10px;border-radius:999px;border:1px solid var(--line);
   }
@@ -115,12 +115,12 @@
   /* controls */
   .ctrl{margin-top:6px}
   .ctrl + .ctrl{margin-top:16px}
-  .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:7px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:7px}
   .ctrl label span{color:var(--breath);font-family:var(--en)}
   input[type=range]{
     -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;
     background:linear-gradient(90deg,var(--brass) 0%,var(--brass) var(--p,50%),rgba(255,255,255,.12) var(--p,50%));
-    outline:none;cursor:pointer;
+    cursor:pointer;
   }
   input[type=range]::-webkit-slider-thumb{
     -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
@@ -134,7 +134,7 @@
   .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
   .chip{
     appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.03);
-    color:var(--text);font-family:var(--jp);font-weight:700;font-size:13px;
+    color:var(--text);font-family:var(--jp);font-weight:700;font-size:14px;
     padding:8px 13px;border-radius:999px;cursor:pointer;transition:.16s;
   }
   .chip:hover{border-color:var(--brass);color:var(--brass)}
@@ -149,31 +149,21 @@
   .toggle button.on{background:var(--panel);color:var(--text);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
   .toggle button:focus-visible{outline:2px solid var(--breath);outline-offset:2px}
 
-  .hint{font-size:13px;color:var(--muted);border-left:3px solid var(--brass);padding:2px 0 2px 12px;margin-top:4px}
+  .hint{font-size:14px;color:var(--muted);border-left:3px solid var(--brass);padding:2px 0 2px 12px;margin-top:4px}
   .hint b{color:var(--coral)}
 
-  footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
+  footer{margin-top:34px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
   footer b{color:var(--brass)}
 
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001s !important}
   }
 </style>
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/icons.js"></script>
+<script src="assets/app.js"></script>
 
 <style>
-  footer .gnav-cur{margin-bottom:12px}
-  footer .gnav-cur b{color:var(--brass)}
-  .gnav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
-  .gnav a{
-    display:inline-block;font-size:11.5px;font-weight:700;text-decoration:none;
-    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;transition:.15s;
-    background:rgba(255,255,255,.03);
-  }
-  .gnav a:hover{color:var(--brass);border-color:var(--brass)}
-  .gnav a.cur{background:var(--brass);color:#1a1206;border-color:var(--brass);pointer-events:none}
-  .gnav a.home{color:var(--breath);border-color:rgba(111,214,230,.4)}
-  .gnav a.home:hover{color:#fff}
-  footer .gnav-credit{font-size:11.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -181,7 +171,7 @@
   <header>
     <div class="eyebrow">Brass Band · Body &amp; Breath</div>
     <h1>目に見えない<span class="breathe">息と身体</span>を、<br>見えるようにする。</h1>
-    <p class="lead">「お腹で支えて」「口の中を広げて」——言葉だけだと伝わりにくい身体の使い方を、動かしながらイメージできるガイドです。4つのテーマを切り替えて使ってね。</p>
+    <p class="lead">「お腹で支えて」「口の中を広げて」——言葉だけだと伝わりにくい身体の使い方を、動かしながらイメージできるガイドです。5つのテーマを切り替えて使ってね。</p>
   </header>
 
   <div class="tabs" role="tablist" aria-label="テーマ切り替え">
@@ -250,7 +240,7 @@
             <input type="range" id="sp" min="1" max="10" value="5">
           </div>
           <div class="ctrl">
-            <label>お腹の支え（息の量）<span id="vSu">ふつう</span></label>
+            <label>お腹の支え<span id="vSu">ふつう</span></label>
             <input type="range" id="su" min="1" max="10" value="5">
           </div>
           <div class="presets" style="margin-top:16px" id="breathPresets">
@@ -271,10 +261,10 @@
         <span class="tag">Oral Space</span>
         <svg id="mouthSvg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid meet"></svg>
         <canvas id="mouth3dCanvas" style="display:none;position:absolute;inset:0;touch-action:none;cursor:grab"></canvas>
-        <div id="mouth3dVol" style="display:none;position:absolute;right:12px;top:12px;background:rgba(13,38,48,.86);border:1px solid var(--breath);color:var(--breath);border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:700;line-height:1.5;text-align:right">
-          響く部屋のひろさ<br><span id="mouth3dVolNum" style="font-size:19px;font-family:var(--en)">70</span> mL <span id="mouth3dVolRatio" style="opacity:.8">(×1.0)</span>
+        <div id="mouth3dVol" style="display:none;position:absolute;right:12px;top:12px;background:rgba(13,38,48,.86);border:1px solid var(--breath);color:var(--breath);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.5;text-align:right">
+          響く部屋のひろさ<br>めやす <span id="mouth3dVolNum" style="font-size:19px;font-family:var(--en)">70</span> mL <span id="mouth3dVolRatio" style="opacity:.8">(×1.0)</span>
         </div>
-        <div id="mouth3dHint" style="display:none;position:absolute;left:12px;bottom:10px;color:#1c6b7a;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:4px 10px;font-size:11px">ドラッグで回転 / ホイールで拡大</div>
+        <div id="mouth3dHint" style="display:none;position:absolute;left:12px;bottom:10px;color:#1c6b7a;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:4px 10px;font-size:14px">ドラッグで回転できるよ</div>
       </div>
       <div class="side">
         <div class="card">
@@ -300,15 +290,15 @@
   <!-- ============ LUNGS ============ -->
   <section class="panel" id="p-lungs" role="tabpanel">
     <div class="stage-grid">
-      <div class="stage" id="lungsStage">
+      <div class="stage dark-stage" id="lungsStage">
         <span class="tag">Lungs &amp; Muscles</span>
         <svg id="lungSvg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid meet"></svg>
         <canvas id="lungs3dCanvas" style="display:none;position:absolute;inset:0;touch-action:none;cursor:grab"></canvas>
-        <div id="lungs3dPhase" style="display:none;position:absolute;right:12px;top:12px;background:rgba(13,38,48,.86);border:1px solid var(--breath);color:var(--breath);border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:700;line-height:1.5;text-align:right;min-width:150px">
+        <div id="lungs3dPhase" style="display:none;position:absolute;right:12px;top:12px;background:rgba(13,38,48,.86);border:1px solid var(--breath);color:var(--breath);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.5;text-align:right;min-width:150px">
           <span id="lungs3dPhaseName" style="font-size:17px">吸う</span><br>
           <span id="lungs3dPhaseDesc" style="opacity:.85;font-weight:600">筋肉が360°ふくらむ</span>
         </div>
-        <div id="lungs3dHint" style="display:none;position:absolute;left:12px;bottom:10px;color:var(--breath);background:rgba(13,38,48,.7);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px">自動回転中 / ドラッグで自由に回せます</div>
+        <div id="lungs3dHint" style="display:none;position:absolute;left:12px;bottom:10px;color:var(--breath);background:rgba(13,38,48,.7);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px">自動回転中 / ドラッグで自由に回せます</div>
       </div>
       <div class="side">
         <div class="card">
@@ -333,14 +323,14 @@
   <!-- ============ POSTURE ============ -->
   <section class="panel" id="p-posture" role="tabpanel">
     <div class="stage-grid">
-      <div class="stage" id="postureStage">
+      <div class="stage dark-stage" id="postureStage">
         <span class="tag">Air Path</span>
         <svg id="postureSvg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid meet"></svg>
         <canvas id="posture3dCanvas" style="display:none;position:absolute;inset:0;touch-action:none;cursor:grab"></canvas>
-        <div id="posture3dBadge" style="display:none;position:absolute;right:12px;top:12px;background:rgba(13,38,48,.86);border:1px solid var(--breath);border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:700;line-height:1.7;text-align:right">
-          <span id="p3dRib">肋骨が開く</span><br><span id="p3dOrgan">内臓が上がる</span>
+        <div id="posture3dBadge" style="display:none;position:absolute;right:12px;top:12px;background:rgba(13,38,48,.86);border:1px solid var(--breath);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.7;text-align:right">
+          <span id="p3dRib">肋骨が開く</span><br><span id="p3dOrgan">横隔膜が下がりやすい</span>
         </div>
-        <div id="posture3dHint" style="display:none;position:absolute;left:12px;bottom:10px;color:var(--breath);background:rgba(13,38,48,.7);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px">ドラッグで回転できます</div>
+        <div id="posture3dHint" style="display:none;position:absolute;left:12px;bottom:10px;color:var(--breath);background:rgba(13,38,48,.7);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px">ドラッグで回転できます</div>
       </div>
       <div class="side">
         <div class="card">
@@ -366,7 +356,7 @@
   <!-- ============ PACE ============ -->
   <section class="panel" id="p-pace" role="tabpanel">
     <div class="stage-grid">
-      <div class="stage">
+      <div class="stage dark-stage">
         <span class="tag">Breathing Pacer</span>
         <svg id="paceSvg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid meet"></svg>
       </div>
@@ -394,15 +384,14 @@
             <button class="chip on" data-in="4" data-out="8">落ち着く呼吸（4-8）</button>
           </div>
         </div>
+        <p class="hint"><b>くらくらしたら、すぐやめてふつうの呼吸に</b>もどそう。無理に長く続けず、立ちっぱなしではやらないこと。ぜんそくなど心配がある人は、先に先生に相談してね。</p>
         <p class="hint">吐くときは<b>最後まで一定の速さ</b>で。円のしぼむスピードに合わせると、息が途中で細くならないよ。</p>
       </div>
     </div>
   </section>
 
   <footer>
-    <p class="gnav-cur">機能① <b>呼吸と身体ガイド</b></p>
-    <nav class="gnav"><a class="home" href="index.html">🏠 ホーム</a><a href="breath-guide.html" class="cur">①呼吸と身体ガイド</a><a href="note-names.html">②ドイツ音名ガイド</a><a href="fingering.html">③運指表</a><a href="flashcards.html">④フラッシュカード</a><a href="rhythm-sequencer.html">⑤リズムシーケンサー</a><a href="rhythm-trainer.html">⑥リズムトレーニング</a><a href="recorder.html">⑦録音モード</a><a href="tuner-metronome.html">⑧チューナー＆メトロノーム</a><a href="harmony-trainer.html">⑨ハーモニートレーナー</a><a href="ensemble.html">⑩基礎合奏メニュー</a><a href="advisor.html">⑪お悩み相談チャート</a><a href="reference-library.html">⑫参考音源ライブラリ</a><a href="event-calendar.html">⑬イベントカレンダー</a></nav>
-    <div class="gnav-credit">吹奏楽部サポートアプリ ／ ブラウザだけで動く・インストール不要・スマホ対応</div>
+    <div>吹奏楽部サポートアプリ ／ 登録不要・ブラウザだけで動きます</div>
   </footer>
 </div>
 
@@ -475,6 +464,9 @@ function mouthPoint(){
   const gap=5+ap*4;                            // すき間→粒の広がり
   return {mx,my,s:r.scale,gap};
 }
+let tongue=false;
+document.querySelectorAll('#breathPresets .chip').forEach(c=>c.addEventListener('click',()=>{tongue=c.textContent.trim()==='タンギング';}));
+['ap','sp','su'].forEach(i=>document.getElementById(i).addEventListener('input',()=>{tongue=false;}));
 function spawn(){
   const sp=+spEl.value, su=+suEl.value;
   const {mx,my,s,gap}=mouthPoint();
@@ -496,7 +488,7 @@ let bt=0;
 function breathLoop(){
   if(mode==='breath'){
     bx.clearRect(0,0,bw,bh);
-    if(!reduce){ bt++; if(bt%2===0) spawn(); }
+    if(!reduce){ bt++; if(bt%2===0&&!(tongue&&bt%26<9)) spawn(); }   // タンギングは舌で息を区切る
     else if(particles.length<40) spawn();
     for(let i=particles.length-1;i>=0;i--){
       const p=particles[i];
@@ -953,7 +945,8 @@ function paceWords(){
   document.getElementById('vIn').textContent=inSEl.value+'秒';
   document.getElementById('vOut').textContent=outSEl.value+'秒';
 }
-[inSEl,outSEl].forEach(e=>e.addEventListener('input',paceWords));paceWords();
+/* 秒数を自分で変えたら、決まった型（ボックスなど）の「とめる」は外す */
+[inSEl,outSEl].forEach(e=>e.addEventListener('input',()=>{topHold=botHold=0;document.querySelectorAll('#pacePresets .chip').forEach(x=>x.classList.remove('on'));paceWords();}));paceWords();
 let paceIdx=0, paceT=0, paceLast=0;
 document.querySelectorAll('#paceToggle button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#paceToggle button').forEach(x=>x.classList.remove('on'));
@@ -1087,6 +1080,7 @@ try{
   function resize(){
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false);
+    camera.zoom = Math.min(1, (w/h)/1.3)*.94;   // せまい画面では顔全体が入るまで引く
     camera.aspect = w/h; camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage);
@@ -1169,10 +1163,10 @@ try{
   // ---- 呼吸サイクル ----
   const phaseName = document.getElementById('lungs3dPhaseName');
   const phaseDesc = document.getElementById('lungs3dPhaseDesc');
-  let autoMode = true, t = 0, cur = 0, manualTgt = 0.3;
+  let autoMode = document.querySelector('#lungToggle .on').dataset.auto === '1', t = 0, cur = 0, manualTgt = (+document.getElementById('inh').value)/10;
   const CYC = [['吸う', 2.6, '筋肉が360°ふくらむ・横隔膜が下がる'],
                ['ため', 0.35, ''],
-               ['吐く', 3.6, '筋肉がゆるんで戻っていく'],
+               ['吐く', 3.6, 'お腹で支えながら、ゆっくり戻す'],
                ['ため', 0.45, '']];
   const TOTAL = CYC.reduce((s,c)=>s+c[1], 0);
   const ease = x => x<0.5 ? 2*x*x : 1-((-2*x+2)**2)/2;
@@ -1385,13 +1379,13 @@ try{
     airMat.opacity = 0.9 - 0.45*bad;
     // バッジ表示
     if(curS > 0.45){
-      ribEl.textContent = '肋骨が開きにくい'; organEl.textContent = '内臓が下がる';
+      ribEl.textContent = '肋骨が開きにくい'; organEl.textContent = 'お腹がつぶれて横隔膜が下がりにくい';
       badge.style.borderColor = '#e0708a'; badge.style.color = '#f0a3b5';
     }else if(curC > 0.5){
       ribEl.textContent = 'のどが詰まりやすい'; organEl.textContent = 'あご上げすぎ';
       badge.style.borderColor = '#e0b060'; badge.style.color = '#f0cf8f';
     }else{
-      ribEl.textContent = '肋骨が開く'; organEl.textContent = '内臓が上がる';
+      ribEl.textContent = '肋骨が開く'; organEl.textContent = '横隔膜が下がりやすい';
       badge.style.borderColor = 'var(--breath)'; badge.style.color = 'var(--breath)';
     }
     controls.update();

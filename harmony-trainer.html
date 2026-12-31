@@ -10,7 +10,7 @@
 <style>
   :root{
     --bg:#0d2630; --bg2:#123540; --bg3:#0a1d25; --panel:#16424f;
-    --brass:#e6a93f; --brass-d:#b87d22;
+    --brass:#e6a93f; --brass-d:#8f5f0e;
     --breath:#6fd6e6; --coral:#e89178;
     --text:#e9f4f4; --muted:#8aabb3; --line:rgba(255,255,255,.09);
     --good:#7fd6a8; --warn:#e8916f;
@@ -32,7 +32,7 @@
   header{margin-bottom:26px}
   .eyebrow{
     font-family:var(--en);font-weight:700;letter-spacing:.32em;
-    text-transform:uppercase;font-size:12px;color:var(--brass);
+    text-transform:uppercase;font-size:14px;color:var(--brass);
     display:flex;align-items:center;gap:12px;
   }
   .eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--brass-d),transparent)}
@@ -40,7 +40,7 @@
   h1 .acc{color:var(--breath)}
   .lead{color:var(--muted);max-width:56ch;font-size:15px}
   .lead b{color:var(--text)}
-  .backlink{display:inline-block;margin:10px 14px 0 0;font-size:13px;color:var(--breath);text-decoration:none;border-bottom:1px dashed rgba(111,214,230,.5)}
+  .backlink{display:inline-block;margin:10px 14px 0 0;font-size:14px;color:var(--breath);text-decoration:none;border-bottom:1px dashed rgba(111,214,230,.5)}
   .backlink:hover{color:#fff}
 
   .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
@@ -60,21 +60,21 @@
   }
   .stage .tag{
     position:absolute;top:14px;left:14px;font-family:var(--en);font-weight:700;
-    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    font-size:14px;letter-spacing:.22em;text-transform:uppercase;
     color:var(--breath);background:rgba(13,38,48,.7);
     padding:5px 10px;border-radius:999px;border:1px solid var(--line);
   }
 
   .pairName{font-size:15px;font-weight:900;color:var(--text);text-align:center}
   .pairName .en{font-family:var(--en);font-size:26px;color:var(--brass)}
-  .pairName small{color:var(--muted);font-weight:700}
+  .pairName small{font-size:14px;color:var(--muted);font-weight:700}
 
   .slideWrap{width:100%;max-width:520px}
-  .slideWrap .lab{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .slideWrap .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
   input[type=range].hslide{
     -webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:8px;
-    background:linear-gradient(90deg,#c46a52, #123540 50%, #2f96ab);
-    border:1px solid var(--line);outline:none;cursor:pointer;
+    background:linear-gradient(90deg,#a63f25, #123540 50%, #2f96ab);
+    border:1px solid var(--line);cursor:pointer;
   }
   input[type=range].hslide::-webkit-slider-thumb{
     -webkit-appearance:none;width:34px;height:34px;border-radius:50%;
@@ -103,14 +103,14 @@
 
   .verdict{font-size:22px;font-weight:900;min-height:34px;text-align:center}
   .verdict.ok{color:var(--good)}.verdict.near{color:var(--brass)}.verdict.ng{color:var(--coral)}
-  .vDetail{font-size:13.5px;color:var(--muted);text-align:center;min-height:22px}
+  .vDetail{font-size:14px;color:var(--muted);text-align:center;min-height:22px}
   .vDetail b{color:var(--text)}
   #resultMeter{min-height:8px}
 
   .presets{display:flex;flex-wrap:wrap;gap:8px}
   .chip{
     appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.03);
-    color:var(--text);font-family:var(--jp);font-weight:700;font-size:13px;
+    color:var(--text);font-family:var(--jp);font-weight:700;font-size:14px;
     padding:8px 13px;border-radius:999px;cursor:pointer;transition:.16s;white-space:nowrap;
   }
   .chip:hover{border-color:var(--brass);color:var(--brass)}
@@ -120,20 +120,23 @@
   .scoreRow{display:flex;gap:18px;font-family:var(--en);font-weight:700;font-size:15px}
   .scoreRow .v{color:var(--breath);font-size:22px}
   .scoreRow div{text-align:center}
-  .scoreRow small{display:block;font-family:var(--jp);font-size:11px;color:var(--muted);letter-spacing:.1em}
+  .scoreRow small{display:block;font-family:var(--jp);font-size:14px;color:var(--muted);letter-spacing:.1em}
 
-  table.jtable{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  table.jtable{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
   table.jtable th,table.jtable td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:center}
-  table.jtable th{color:var(--muted);font-weight:700;font-size:12px}
+  table.jtable th{color:var(--muted);font-weight:700;font-size:14px}
   table.jtable td b{color:var(--coral)}
 
-  .hint{font-size:13px;color:var(--muted);border-left:3px solid var(--brass);padding:2px 0 2px 12px;margin-top:16px}
+  .hint{font-size:14px;color:var(--muted);border-left:3px solid var(--brass);padding:2px 0 2px 12px;margin-top:16px}
   .hint b{color:var(--coral)}
 
-  footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
+  footer{margin-top:34px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
   footer b{color:var(--brass)}
   footer a{color:var(--breath)}
 </style>
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/icons.js"></script>
+<script src="assets/app.js"></script>
 <template id="__bundler_thumbnail" data-bg-color="#0d2630">
   <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     <circle cx="50" cy="50" r="34" fill="none" stroke="#e6a93f" stroke-width="4"/>
@@ -142,19 +145,6 @@
 </template>
 
 <style>
-  footer .gnav-cur{margin-bottom:12px}
-  footer .gnav-cur b{color:var(--brass)}
-  .gnav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
-  .gnav a{
-    display:inline-block;font-size:11.5px;font-weight:700;text-decoration:none;
-    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;transition:.15s;
-    background:rgba(255,255,255,.03);
-  }
-  .gnav a:hover{color:var(--brass);border-color:var(--brass)}
-  .gnav a.cur{background:var(--brass);color:#1a1206;border-color:var(--brass);pointer-events:none}
-  .gnav a.home{color:var(--breath);border-color:rgba(111,214,230,.4)}
-  .gnav a.home:hover{color:#fff}
-  footer .gnav-credit{font-size:11.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -163,11 +153,10 @@
     <div class="eyebrow">Brass Band · Harmony Trainer</div>
     <h1>ハーモニーを<span class="acc">耳</span>でつかむ。</h1>
     <p class="lead">根音が鳴っている上で、スライドを動かして<b>3度や5度</b>を作ろう。<b>うなり（ワンワンいう波）が消えたら純正</b>のサイン。「これだ！」と思ったらロックして判定！</p>
-    <a class="backlink" href="index.html">← ホーム（メニューにもどる）</a>
   </header>
 
   <div class="grid2">
-    <div class="stage">
+    <div class="stage dark-stage">
       <span class="tag">Harmony Game</span>
       <div class="pairName" id="pairName"></div>
       <div class="slideWrap">
@@ -180,7 +169,7 @@
       </div>
       <div class="btnRow">
         <button class="bigbtn" id="startBtn">▶ 音を出してスタート</button>
-        <button class="bigbtn lock" id="lockBtn" disabled>🔒 ロックして判定！</button>
+        <button class="bigbtn lock" id="lockBtn" disabled>ロックして判定！</button>
         <button class="bigbtn stop" id="stopBtn" disabled>音を止める</button>
       </div>
       <div class="verdict" id="verdict"></div>
@@ -220,15 +209,13 @@
     <p>ピアノなどの<b>平均律</b>は、どの調でも弾けるように少しずつ妥協した音律。ハーモニーが本当に溶け合う<b>純正律</b>では、チューナーの0から少しずらす必要があるんだ。</p>
     <table class="jtable">
       <tr><th>音程</th><td>短3度</td><td>長3度</td><td>完全4度</td><td>完全5度</td></tr>
-      <tr><th>純正にするには</th><td><b>約16セント高く</b></td><td><b>約14セント低く</b></td><td>約2セント高く</td><td>約2セント高く</td></tr>
+      <tr><th>純正にするには</th><td><b>約16セント高く</b></td><td><b>約14セント低く</b></td><td>約2セント低く</td><td>約2セント高く</td></tr>
     </table>
     <p style="margin-top:8px">とくに<b>長3度は「思ったより低め」</b>。和音の3度を担当したら、チューナーではなく<b>うなりが消える場所</b>を耳でさがそう。</p>
   </div>
 
   <footer>
-    <p class="gnav-cur">機能⑨ <b>ハーモニートレーナー</b></p>
-    <nav class="gnav"><a class="home" href="index.html">🏠 ホーム</a><a href="breath-guide.html">①呼吸と身体ガイド</a><a href="note-names.html">②ドイツ音名ガイド</a><a href="fingering.html">③運指表</a><a href="flashcards.html">④フラッシュカード</a><a href="rhythm-sequencer.html">⑤リズムシーケンサー</a><a href="rhythm-trainer.html">⑥リズムトレーニング</a><a href="recorder.html">⑦録音モード</a><a href="tuner-metronome.html">⑧チューナー＆メトロノーム</a><a href="harmony-trainer.html" class="cur">⑨ハーモニートレーナー</a><a href="ensemble.html">⑩基礎合奏メニュー</a><a href="advisor.html">⑪お悩み相談チャート</a><a href="reference-library.html">⑫参考音源ライブラリ</a><a href="event-calendar.html">⑬イベントカレンダー</a></nav>
-    <div class="gnav-credit">吹奏楽部サポートアプリ ／ ブラウザだけで動く・インストール不要・スマホ対応</div>
+    <div>吹奏楽部サポートアプリ ／ 登録不要・ブラウザだけで動きます</div>
   </footer>
 </div>
 
@@ -238,7 +225,7 @@ const GKANA=['ツェー','デス','デー','エス','エー','エフ','ゲス','
 const INTERVALS=[
   {id:'m3',label:'短3度', semi:3,just:315.64,desc:'純正の短3度は、チューナー0より<b>約16セント広め（上を高く）</b>。'},
   {id:'M3',label:'長3度', semi:4,just:386.31,desc:'純正の長3度は、チューナー0より<b>約14セントせまめ（上を低く）</b>。和音の3度担当の必修科目！'},
-  {id:'P4',label:'完全4度',semi:5,just:498.04,desc:'純正の完全4度は平均律とほぼ同じ（約2セント広いだけ）。'},
+  {id:'P4',label:'完全4度',semi:5,just:498.04,desc:'純正の完全4度は平均律とほぼ同じ（約2セントせまいだけ）。'},
   {id:'P5',label:'完全5度',semi:7,just:701.96,desc:'純正の完全5度は平均律とほぼ同じ（約2セント広いだけ）。まず5度から練習しよう。'},
 ];
 const CAL=442;
@@ -269,7 +256,7 @@ function buildVoice(f,vol){
   const master=AC.createGain();
   master.gain.setValueAtTime(0.0001,t);master.gain.setTargetAtTime(vol,t,.06);
   master.connect(AC.destination);
-  const parts=[[1,1],[2,.5],[3,.3],[4,.16],[5,.1]].map(([n,g])=>{
+  const parts=[[1,1],[2,.5],[3,.3],[4,.18],[5,.14],[6,.12]].map(([n,g])=>{
     const o=AC.createOscillator(),og=AC.createGain();
     o.type='sine';o.frequency.value=f*n;og.gain.value=g;
     o.connect(og);og.connect(master);o.start(t);
@@ -382,11 +369,11 @@ function drawResult(dev){
   s+=`<line x1="${cx-half}" y1="${y}" x2="${cx+half}" y2="${y}" stroke="rgba(255,255,255,.3)" stroke-width="2"/>`;
   for(let c=-40;c<=40;c+=10)s+=`<line x1="${px(c)}" y1="${y-5}" x2="${px(c)}" y2="${y+5}" stroke="rgba(255,255,255,.35)"/>`;
   s+=`<line x1="${cx}" y1="${y-12}" x2="${cx}" y2="${y+12}" stroke="var(--good)" stroke-width="2.5"/>`;
-  s+=`<text x="${cx}" y="${y+28}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--good)">純正 0</text>`;
+  s+=`<text x="${cx}" y="${y+28}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--good)">純正 0</text>`;
   s+=`<line x1="${px(etDev)}" y1="${y-10}" x2="${px(etDev)}" y2="${y+10}" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 3"/>`;
-  s+=`<text x="${px(etDev)}" y="${y-16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">平均律</text>`;
+  s+=`<text x="${px(etDev)}" y="${y-16}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">平均律</text>`;
   s+=`<circle cx="${px(dev)}" cy="${y}" r="8" fill="var(--brass)" stroke="#fff" stroke-width="2"/>`;
-  s+=`<text x="${px(dev)}" y="${y+28}" text-anchor="middle" font-size="11" font-weight="900" fill="var(--brass)">きみ</text>`;
+  s+=`<text x="${px(dev)}" y="${y+28}" text-anchor="middle" font-size="14" font-weight="900" fill="var(--brass)">きみ</text>`;
   s+='</svg>';
   $('resultMeter').innerHTML=s;
 }

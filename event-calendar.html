@@ -10,7 +10,7 @@
 <style>
   :root{
     --bg:#0d2630; --bg2:#123540; --bg3:#0a1d25; --panel:#16424f;
-    --brass:#e6a93f; --brass-d:#b87d22; --breath:#6fd6e6; --coral:#e89178;
+    --brass:#e6a93f; --brass-d:#8f5f0e; --breath:#6fd6e6; --coral:#e89178;
     --text:#e9f4f4; --muted:#8aabb3; --line:rgba(255,255,255,.09);
     --good:#7fd6a8; --warn:#e8916f;
     --jp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",-apple-system,sans-serif;
@@ -26,19 +26,19 @@
   }
   .wrap{max-width:1080px;margin:0 auto;padding:28px 22px 64px}
   header{margin-bottom:26px}
-  .eyebrow{font-family:var(--en);font-weight:700;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--brass);display:flex;align-items:center;gap:12px}
+  .eyebrow{font-family:var(--en);font-weight:700;letter-spacing:.32em;text-transform:uppercase;font-size:14px;color:var(--brass);display:flex;align-items:center;gap:12px}
   .eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--brass-d),transparent)}
   h1{font-weight:900;font-size:clamp(28px,4.5vw,46px);line-height:1.15;margin:14px 0 8px}
   h1 .acc{color:var(--breath)}
   .lead{color:var(--muted);max-width:56ch;font-size:15px}
   .lead b{color:var(--text)}
-  .backlink{display:inline-block;margin:10px 14px 0 0;font-size:13px;color:var(--breath);text-decoration:none;border-bottom:1px dashed rgba(111,214,230,.5)}
+  .backlink{display:inline-block;margin:10px 14px 0 0;font-size:14px;color:var(--breath);text-decoration:none;border-bottom:1px dashed rgba(111,214,230,.5)}
   .backlink:hover{color:#fff}
 
   .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
   .card h3{font-size:15px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
   .card h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--brass);flex:none}
-  .card p{font-size:13.5px;color:var(--muted)}
+  .card p{font-size:14px;color:var(--muted)}
   .card p b{color:var(--text)}
 
   /* カウントダウン */
@@ -50,10 +50,10 @@
   .cdCard.main{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
   .cdCard .evName{font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px}
   .cdCard .evName .cdot{width:10px;height:10px;border-radius:50%;flex:none}
-  .cdCard .evDate{font-size:12px;color:var(--muted);font-family:var(--en)}
+  .cdCard .evDate{font-size:14px;color:var(--muted);font-family:var(--en)}
   .cdCard .big{font-family:var(--en);font-weight:700;font-size:54px;line-height:1.1;margin:6px 0 0}
   .cdCard .big small{font-family:var(--jp);font-size:15px;font-weight:900;color:var(--muted);margin-left:6px}
-  .cdCard .sub{font-size:12.5px;font-weight:700;color:var(--breath);min-height:18px}
+  .cdCard .sub{font-size:14px;font-weight:700;color:var(--breath);min-height:18px}
   .cdCard .today{color:var(--coral);font-size:26px;font-weight:900}
   .cdCard .delEv{
     position:absolute;top:10px;right:12px;appearance:none;border:0;background:none;
@@ -68,8 +68,7 @@
   /* フォーム */
   input[type=text],input[type=date]{
     width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);
-    background:rgba(0,0,0,.25);color:var(--text);font-family:var(--jp);font-size:14px;outline:none;
-  }
+    background:rgba(0,0,0,.25);color:var(--text);font-family:var(--jp);font-size:14px;  }
   input:focus{border-color:var(--breath)}
   input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8)}
   .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -82,7 +81,7 @@
     background:linear-gradient(90deg,var(--brass),#f0c063);color:#1a1206;transition:.16s;
   }
   .bigbtn:hover{filter:brightness(1.06)}
-  .formMsg{font-size:12.5px;font-weight:700;min-height:18px;margin-top:6px}
+  .formMsg{font-size:14px;font-weight:700;min-height:18px;margin-top:6px}
   .formMsg.ok{color:var(--good)}.formMsg.ng{color:var(--warn)}
 
   /* カレンダー */
@@ -94,52 +93,42 @@
   }
   .calHead button:hover{border-color:var(--brass);color:var(--brass)}
   .calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-  .dow{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding:2px 0}
+  .dow{font-size:14px;font-weight:700;color:var(--muted);text-align:center;padding:2px 0}
   .dow.sun{color:var(--coral)}.dow.sat{color:var(--breath)}
   .day{
     position:relative;aspect-ratio:1/.86;border-radius:10px;border:1px solid var(--line);
     background:rgba(255,255,255,.02);cursor:pointer;padding:4px 6px;
-    font-family:var(--en);font-weight:700;font-size:13px;color:var(--text);transition:.12s;
+    font-family:var(--en);font-weight:700;font-size:14px;color:var(--text);transition:.12s;
   }
   .day:hover{border-color:var(--breath)}
   .day.out{opacity:.28;cursor:default}
   .day.today{box-shadow:0 0 0 2px var(--breath) inset}
   .day.practice{background:rgba(230,169,63,.2);border-color:rgba(230,169,63,.55)}
-  .day .pmark{position:absolute;left:6px;bottom:4px;font-size:10px;font-weight:900;color:var(--brass)}
-  .day .estar{position:absolute;right:5px;top:3px;font-size:12px}
+  .day .pmark{position:absolute;left:6px;bottom:4px;font-size:14px;font-weight:900;color:var(--brass)}
+  .day .estar{position:absolute;right:5px;top:3px;font-size:14px}
   .day .ename{
     position:absolute;left:4px;right:4px;bottom:3px;font-family:var(--jp);font-size:8.5px;
     font-weight:700;color:var(--coral);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;
   }
-  .legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .legend{display:flex;gap:16px;margin-top:10px;font-size:14px;color:var(--muted);flex-wrap:wrap}
   .legend b{color:var(--text)}
 
   .statRow{display:flex;gap:18px;font-family:var(--en);font-weight:700;font-size:14px}
   .statRow .v{color:var(--breath);font-size:24px}
   .statRow div{text-align:center}
-  .statRow small{display:block;font-family:var(--jp);font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .statRow small{display:block;font-family:var(--jp);font-size:14px;color:var(--muted);letter-spacing:.08em}
 
-  .hint{font-size:13px;color:var(--muted);border-left:3px solid var(--brass);padding:2px 0 2px 12px;margin-top:18px}
+  .hint{font-size:14px;color:var(--muted);border-left:3px solid var(--brass);padding:2px 0 2px 12px;margin-top:18px}
   .hint b{color:var(--coral)}
-  footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
+  footer{margin-top:34px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
   footer b{color:var(--brass)}
   footer a{color:var(--breath)}
 </style>
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/icons.js"></script>
+<script src="assets/app.js"></script>
 
 <style>
-  footer .gnav-cur{margin-bottom:12px}
-  footer .gnav-cur b{color:var(--brass)}
-  .gnav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
-  .gnav a{
-    display:inline-block;font-size:11.5px;font-weight:700;text-decoration:none;
-    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;transition:.15s;
-    background:rgba(255,255,255,.03);
-  }
-  .gnav a:hover{color:var(--brass);border-color:var(--brass)}
-  .gnav a.cur{background:var(--brass);color:#1a1206;border-color:var(--brass);pointer-events:none}
-  .gnav a.home{color:var(--breath);border-color:rgba(111,214,230,.4)}
-  .gnav a.home:hover{color:#fff}
-  footer .gnav-credit{font-size:11.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -148,7 +137,6 @@
     <div class="eyebrow">Brass Band · Countdown &amp; Calendar</div>
     <h1>本番まで、<span class="acc">あと何日</span>。</h1>
     <p class="lead">コンクールや定期演奏会を登録すると<b>カウントダウン</b>が始まるよ。カレンダーで<b>練習日</b>を登録すれば、「本番までに練習できるのはあと○回」まで分かる。1回1回を大事にしよう。</p>
-    <a class="backlink" href="index.html">← ホーム（メニューにもどる）</a>
   </header>
 
   <div class="cdGrid" id="cdGrid"></div>
@@ -156,14 +144,14 @@
   <div class="grid2">
     <div class="card">
       <div class="calHead">
-        <button id="prevM">◀</button>
+        <button id="prevM" aria-label="前の月">◀</button>
         <div class="mon" id="monLabel"></div>
-        <button id="nextM">▶</button>
+        <button id="nextM" aria-label="次の月">▶</button>
       </div>
       <div class="calGrid" id="calGrid"></div>
       <div class="legend">
         <span><b style="color:var(--brass)">■</b> 練習日（タップで登録／解除）</span>
-        <span>⭐ イベント日</span>
+        <span>★ イベント日</span>
         <span><b style="color:var(--breath)">□</b> 今日</span>
       </div>
     </div>
@@ -179,27 +167,26 @@
       <div class="card">
         <h3><span class="dot"></span>今月のようす</h3>
         <div class="statRow">
-          <div><span class="v" id="stMon">0</span><small>今月の練習日</small></div>
-          <div><span class="v" id="stLeft">-</span><small>次の本番までの練習</small></div>
-          <div><span class="v" id="stDays">-</span><small>次の本番まで</small></div>
+          <div><span class="v" id="stMon">0</span><small>今月の練習</small></div>
+          <div><span class="v" id="stLeft">-</span><small>本番までの練習</small></div>
+          <div><span class="v" id="stDays">-</span><small>本番まで</small></div>
         </div>
         <p style="margin-top:10px" id="stNote"></p>
       </div>
-      <p class="hint">練習日はカレンダーの日付を<b>タップするだけ</b>。部活の予定表を見ながらまとめて登録しちゃおう。</p>
+      <p class="hint">練習日はカレンダーの日付を<b>タップするだけ</b>。部活の予定表を見ながらまとめて登録しちゃおう。記録は<b>この端末のこのブラウザ</b>に残るよ。</p>
     </div>
   </div>
 
   <footer>
-    <p class="gnav-cur">機能⑬ <b>イベントカレンダー</b></p>
-    <nav class="gnav"><a class="home" href="index.html">🏠 ホーム</a><a href="breath-guide.html">①呼吸と身体ガイド</a><a href="note-names.html">②ドイツ音名ガイド</a><a href="fingering.html">③運指表</a><a href="flashcards.html">④フラッシュカード</a><a href="rhythm-sequencer.html">⑤リズムシーケンサー</a><a href="rhythm-trainer.html">⑥リズムトレーニング</a><a href="recorder.html">⑦録音モード</a><a href="tuner-metronome.html">⑧チューナー＆メトロノーム</a><a href="harmony-trainer.html">⑨ハーモニートレーナー</a><a href="ensemble.html">⑩基礎合奏メニュー</a><a href="advisor.html">⑪お悩み相談チャート</a><a href="reference-library.html">⑫参考音源ライブラリ</a><a href="event-calendar.html" class="cur">⑬イベントカレンダー</a></nav>
-    <div class="gnav-credit">吹奏楽部サポートアプリ ／ ブラウザだけで動く・インストール不要・スマホ対応</div>
+    <div>吹奏楽部サポートアプリ ／ 登録不要・ブラウザだけで動きます</div>
   </footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);
 const EVKEY='ev_events', PDKEY='ev_days';
-let events=JSON.parse(localStorage.getItem(EVKEY)||'[]');
-let pdays=JSON.parse(localStorage.getItem(PDKEY)||'{}');
+function load(k,def){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'&&Array.isArray(v)===Array.isArray(def)?v:def;}catch(e){return def;}}
+let events=load(EVKEY,[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&typeof e.name==='string');
+let pdays=load(PDKEY,{});
 const COLORS=['#e6a93f','#6fd6e6','#e89178','#7fd6a8','#c9a0e8'];
 let swColor=COLORS[0];
 let view=new Date();view.setDate(1);
@@ -208,14 +195,17 @@ const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 function parseD(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
 function daysUntil(s){return Math.round((parseD(s)-today())/86400000);}
-function saveAll(){localStorage.setItem(EVKEY,JSON.stringify(events));localStorage.setItem(PDKEY,JSON.stringify(pdays));}
+function saveAll(){
+  try{localStorage.setItem(EVKEY,JSON.stringify(events));localStorage.setItem(PDKEY,JSON.stringify(pdays));return true;}
+  catch(e){alert('この端末に保存できませんでした。ブラウザの保存の設定か、空き容量を確かめてください。');return false;}
+}
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 /* ---- カウントダウン ---- */
 function practicesUntil(dateStr){
   const t=today(), end=parseD(dateStr);
   let n=0;
-  Object.keys(pdays).forEach(k=>{const d=parseD(k);if(d>=t&&d<=end)n++;});
+  Object.keys(pdays).forEach(k=>{const d=parseD(k);if(d>=t&&d<end)n++;});
   return n;
 }
 function renderCd(){
@@ -226,16 +216,16 @@ function renderCd(){
     const d=daysUntil(e.date);
     const main=fut.length&&e===fut[0];
     let big;
-    if(d>0)big=`<div class="big">${d}<small>日</small></div><div class="sub">練習できるのは あと${practicesUntil(e.date)}回</div>`;
-    else if(d===0)big=`<div class="big today">🎺 今日が本番！</div><div class="sub">いってらっしゃい！</div>`;
+    if(d>0)big=`<div class="big">${d}<small>日</small></div><div class="sub">練習できるのは あと${practicesUntil(e.date)}回${pdays[fmt(today())]?'（今日をふくむ）':''}</div>`;
+    else if(d===0)big=`<div class="big today">今日が本番！</div><div class="sub">いってらっしゃい！</div>`;
     else big=`<div class="big" style="color:var(--muted);font-size:30px">終了<small>（${-d}日前）</small></div><div class="sub"></div>`;
     return `<div class="cdCard${main?' main':''}">
-      <button class="delEv" data-del="${e.id}" title="削除">✕</button>
+      <button class="delEv" data-del="${e.id}" aria-label="${esc(e.name)}を消す">✕</button>
       <div class="evName"><span class="cdot" style="background:${e.color}"></span>${esc(e.name)}</div>
       <div class="evDate">${e.date.replaceAll('-','/')}</div>
       ${big}
     </div>`;
-  }).join(''):'<div class="cdCard"><div class="evName">まだイベントがないよ</div><p style="font-size:12.5px;color:var(--muted);margin-top:6px">右の「イベントを登録」からコンクールや演奏会を追加してね。</p></div>';
+  }).join(''):'<div class="cdCard none"><div class="evName">まだイベントがないよ</div><p style="font-size:14px;margin-top:6px">下の「イベントを登録」からコンクールや演奏会を追加してね。</p></div>';
   $('cdGrid').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{
     if(!confirm('このイベントを削除する？'))return;
     events=events.filter(x=>x.id!==+b.dataset.del);saveAll();renderAll();
@@ -244,7 +234,7 @@ function renderCd(){
 
 /* ---- イベント登録 ---- */
 COLORS.forEach(c=>{
-  const s=document.createElement('div');
+  const s=document.createElement('button');s.type='button';s.setAttribute('aria-label','カードの色 '+(COLORS.indexOf(c)+1));
   s.className='sw'+(c===swColor?' on':'');s.style.background=c;
   s.addEventListener('click',()=>{swColor=c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===s));});
   $('swatches').appendChild(s);
@@ -252,9 +242,11 @@ COLORS.forEach(c=>{
 $('addEv').addEventListener('click',()=>{
   const name=$('evName').value.trim(), date=$('evDate').value;
   const m=$('evMsg');
-  if(!name||!date){m.textContent='イベント名と日付を入れてね';m.className='formMsg ng';return;}
+  $('evName').setAttribute('aria-invalid',!name);$('evDate').setAttribute('aria-invalid',!date);
+  if(!name||!date){m.textContent=!name&&!date?'イベント名と日付を入れてね':!name?'イベント名を入れてね':'日付を入れてね';m.className='formMsg ng';$(name?'evDate':'evName').focus();(name?$('evDate').parentElement:$('evName')).after(m);return;}
   events.push({id:Date.now(),name,date,color:swColor});
-  saveAll();
+  if(!saveAll())return;
+  $('addEv').parentElement.after(m);
   $('evName').value='';$('evDate').value='';
   m.textContent='登録したよ！';m.className='formMsg ok';
   setTimeout(()=>m.textContent='',2500);
@@ -276,12 +268,16 @@ function renderCal(){
   for(let d=1;d<=dim;d++){
     const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const isP=!!pdays[ds], evs=evMap[ds];
-    cells+=`<div class="day${isP?' practice':''}${ds===tstr?' today':''}" data-d="${ds}">
+    cells+=`<div class="day${isP?' practice':''}${ds===tstr?' today':''}" data-d="${ds}" role="button" tabindex="0" aria-pressed="${isP}" aria-label="${m+1}月${d}日${isP?' 練習日':''}">
       ${d}${isP?'<span class="pmark">練</span>':''}
-      ${evs?`<span class="estar">⭐</span><span class="ename">${esc(evs[0].name)}</span>`:''}
+      ${evs?`<span class="estar">★</span><span class="ename">${esc(evs[0].name)}</span>`:''}
     </div>`;
   }
   $('calGrid').innerHTML=cells;
+  $('calGrid').querySelectorAll('.day[data-d]').forEach(el=>el.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const ds=el.dataset.d;el.click();
+    $('calGrid').querySelector(`[data-d="${ds}"]`).focus();
+  }));
   $('calGrid').querySelectorAll('.day[data-d]').forEach(el=>el.addEventListener('click',()=>{
     const ds=el.dataset.d;
     if(pdays[ds])delete pdays[ds];else pdays[ds]=1;
@@ -307,6 +303,10 @@ function renderStats(){
 }
 function renderAll(){renderCd();renderCal();renderStats();}
 renderAll();
+/* 開いたまま日付が変わっても、残り日数を合わせる */
+let shownDay=fmt(today());
+function checkDay(){const n=fmt(today());if(n!==shownDay){shownDay=n;renderAll();}}
+setInterval(checkDay,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});
 </script>
 </body>
 </html>
