@@ -303,4 +303,4 @@ footer::before{content:"";display:block;height:33px;margin-bottom:22px;backgroun
 @media(max-width:600px){.mBadge{left:8px;bottom:8px;padding:2px 8px}.mBadge b{font-size:17px;margin-left:2px}}
 .mOpt .toggle button{white-space:nowrap}.mOpt{justify-content:space-between}
 @media(max-width:780px){.mGrid{display:flex;flex-direction:column;gap:14px}.mGrid>div{display:contents}.mSay{margin:0 2px}.mPartsCard{order:3}.mGrid .hint{order:4;margin:0}.mArrow{stroke-width:3.5}}
-@media(max-width:600px){.mBadge span{display:none}}
+@media(max-width:920px){.mBadge span{display:none}}

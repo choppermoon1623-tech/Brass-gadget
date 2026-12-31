@@ -62,7 +62,7 @@ function initGL(){
     buf=gl.createBuffer();at('p',buf);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
     gl.count=ix.length;cv.hidden=false;
-    cv.addEventListener('webglcontextlost',()=>{gl=null;cv.hidden=true;});
+    
     size();
   }catch(e){gl=null;cv.hidden=true;}
 }
@@ -172,6 +172,9 @@ function frame(now){
   placeArrows(dt);
 }
 new ResizeObserver(size).observe(stage);
+/* 端末の都合で描画が切れても、もどったら作り直す */
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;cv.hidden=true;dirty=true;});
+cv.addEventListener('webglcontextrestored',()=>{initGL();dirty=true;});
 const ready=()=>{initGL();started=true;dirty=true;if(!gl)$('mouthStill').hidden=false;};
 img.complete&&img.naturalWidth?ready():img.addEventListener('load',ready);
 show();setOpen();requestAnimationFrame(frame);
